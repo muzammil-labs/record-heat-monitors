@@ -152,7 +152,7 @@ Three results stand out:
 
 ### 5.3 Engression at real records
 
-**Against the L2 net.** Engression's error at real records is 4.54%, against the L2 net's 3.89%. In the heat dome it is 5.42% against 4.40%, a ratio of 1.68 against 1.10. Engression is better at only one of the four dome operators (SCL). It is also more seed-sensitive: at AZPS 2023, record-hour error ranged from 0.6% to 6.6% across five seeds.
+**Against the L2 net.** Engression's error at real records is 4.54%, against the L2 net's 3.89%. In the heat dome it is 5.42% against 4.40%, a ratio of 1.68 against 1.10 (ratios are averaged over hours, each hour divided by its operator-year's in-range error, so they differ from the ratio of the pooled errors). Engression is better at only one of the four dome operators (SCL). It is also more seed-sensitive: at AZPS 2023, record-hour error ranged from 0.6% to 6.6% across five seeds.
 
 The raw gap (L2 net error minus engression error) at matched distance:
 
@@ -161,8 +161,8 @@ The raw gap (L2 net error minus engression error) at matched distance:
 | 0–1 | +0.01 | −0.38 |
 | 1–2 | +0.11 | +0.09 |
 | 2–3 | −0.05 | −0.19 |
-| 3–6 | −0.35 | −0.67 |
-| 6+ | (none) | −2.41 |
+| 3–6 (pseudo-records reach at most 5) | −0.35 | −0.67 |
+| 6+ | (none: cut-offs stop at 5 °C) | −2.41 |
 
 Real records do not reverse the ranking. They widen a gap that pseudo-records already hint at.
 
@@ -216,16 +216,16 @@ The coarse ranking therefore survives at two years, and at one year for LightGBM
 
 The title question has so far been answered model class by model class. Amendment 3 (committed before any new fit) asks it directly. For each of the 13 three-year operator-years and each of the 5 models, we take the model's mean error on pseudo-record hours at least 2 °C past the cut-off as the artificial score, and its mean error on that operator-year's real record hours as the real score. Intervals resample weather events and recompute the real score; the artificial score is held fixed, so they understate the uncertainty on the artificial side. Source: `results/paper1_numbers_diag.csv`.
 
-**Table 4. Rank agreement between artificial and real tests (Spearman's rho).** Pairing 1 uses raw error on both sides. Pairing 2 uses excess over the size-matched control on the artificial side and the ratio to in-range error on the real side. Neural models use the first pseudo-record seed, as registered in Amendment 3; three-seed values are at the end of this section.
+**Table 4. Rank agreement between artificial and real tests (Spearman's rho).** Pairing 1 uses raw error on both sides. Pairing 2 uses excess over the size-matched control on the artificial side and the ratio to in-range error on the real side. Three-seed values (Amendment 4) come first; the first-seed values, the analysis registered in Amendment 3, follow in each cell. "—" marks a value not computed for three seeds.
 
-| | Pairing 1: raw vs raw | Pairing 2: excess vs ratio |
+| | Pairing 1: raw vs raw (three seeds; first seed) | Pairing 2: excess vs ratio (three seeds; first seed) |
 |---|---|---|
-| All 65 operator-year × model pairs | 0.56 [0.48, 0.76] | 0.24 [0.11, 0.43] |
-| Mean of within-operator-year rho (ranking the 5 models) | 0.71 [0.61, 0.80] | 0.40 [0.29, 0.56] |
-| Operator-years with within-year rho ≥ 0.7 (of 13) | 9 | 3 |
-| Within-year rho, median (minimum) | 0.80 (−0.10) | 0.50 (−0.50) |
+| All 65 operator-year × model pairs | 0.52; 0.56 [0.48, 0.76] | 0.14; 0.24 [0.11, 0.43] |
+| Mean of within-operator-year rho (ranking the 5 models) | 0.60 [0.44, 0.73]; 0.71 [0.61, 0.80] | 0.36 [0.27, 0.54]; 0.40 [0.29, 0.56] |
+| Operator-years with within-year rho ≥ 0.7 (of 13) | 8; 9 | —; 3 |
+| Within-year rho, median (minimum) | —; 0.80 (−0.10) | —; 0.50 (−0.50) |
 
-With raw errors, the artificial test ranks the five models in the same order as real records in most operator-years: the within-year rho is 0.71 on average, and 9 of 13 operator-years reach 0.7. The pooled rho of 0.56 also mixes model-class differences with operator-year differences. With excess-over-control and ratio-to-in-range scores, the agreement falls to 0.40 within operator-years and 0.24 pooled, and 3 of 13 operator-years reach 0.7. The metric that isolates extrapolation therefore predicts real-record rankings worse than raw error does, which agrees with the finding of Section 5.3.
+With raw errors, the artificial test ranks the five models in the same order as real records in most operator-years: the within-year rho is 0.60 on average with three seeds (8 of 13 operator-years reach 0.7) and 0.71 with the first seed alone (9 of 13). The rest of this paragraph and the next ones use the first seed, as registered; the three-seed rerun is at the end of this section. The pooled rho of 0.56 also mixes model-class differences with operator-year differences. With excess-over-control and ratio-to-in-range scores, the agreement falls to 0.40 within operator-years and 0.24 pooled, and 3 of 13 operator-years reach 0.7. The metric that isolates extrapolation therefore predicts real-record rankings worse than raw error does, which agrees with the finding of Section 5.3.
 
 **Against an in-range baseline (exploratory, not registered).** Raw-error agreement could simply mean that a model that is accurate in a given summer is accurate on that summer's record hours too. To check, we ranked the five models by their full-data error on in-range hot hours of the test year instead. That ranking agrees with real-record ranks at a mean within-operator-year rho of 0.42 [0.30, 0.61] (pooled 0.50), and reaches 0.7 in 2 of 13 operator-years. The pseudo-record ranking is ahead by 0.29 [0.14, 0.34]. In a regression of real-record rank on both rankings, the coefficient on pseudo-record rank is 0.68 and on in-range rank 0.06. With the first seed, the artificial test therefore appears to carry information that ordinary hot-hour accuracy does not. The next paragraphs and the three-seed rerun qualify this.
 
