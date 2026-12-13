@@ -1,44 +1,43 @@
 # Do artificial extrapolation tests predict performance at real record heat? Evidence from US grid operators
 
-[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (Section 5.4: `results/paper1_numbers_window.csv`; Section 5.5 and the trend paragraph in 5.4: `results/paper1_numbers_diag.csv`) (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
+[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3.3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (Section 5.4: `results/paper1_numbers_window.csv`; Section 5.5 and the trend paragraph in 5.4: `results/paper1_numbers_diag.csv`) (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
 
 ## Abstract
 
-Electricity demand forecasts matter most on days hotter than anything in the model's training data. A common way to check whether a model extrapolates is artificial: hold out the hottest part of the training range and test on it. We ask whether this artificial test predicts how models behave at real record heat.
+Electricity demand forecasts matter most on days hotter than any in the model's training data. Extrapolation is usually checked artificially, by holding out the hottest part of the training range. We test whether that check predicts how models behave at real record heat.
 
-We use hourly EIA-930 demand for 12 US grid operators (2018–2024), NOAA station temperature, and each operator's own day-ahead forecast. Across 13 operator-years there are 175 hours hotter than anything in the previous three years, spread over 14 weather events. We compare five model classes: LightGBM, LightGBM with linear leaves, a cooling-degree regression, a neural net trained with squared error, and engression, a distributional method with a proven extrapolation range.
+We use hourly EIA-930 demand for 12 US grid operators (2018–2024), NOAA station temperature and each operator's own day-ahead forecast. With a three-year training window, 13 operator-years contain 175 record hours from 14 weather events. We compare LightGBM, LightGBM with linear leaves, a cooling-degree regression, a neural net trained with squared error (the L2 net) and engression, a distributional method with a proven extrapolation range. The protocol and three amendments were committed publicly before the fits they govern.
 
-The artificial test gets the coarse ranking right. At real records LightGBM's error doubles (10.6% against 4.5% on in-range hot hours), while the plain neural net barely degrades (3.9% against 3.9%). The plain net is also the most accurate model in the 2021 Pacific Northwest heat dome, which reached 8.9 °C past the record, whichever operator is left out.
+The artificial check gets the coarse picture right. At real records LightGBM's error more than doubles (10.6% against 4.5% on in-range hot hours), while the L2 net's does not change (3.9% against 3.9%). Ranked by raw error, the five models' order on pseudo-records matches their order at real records with a mean within-operator-year Spearman correlation of 0.71 [0.61, 0.80].
 
-Finer conclusions depend on the metric. Measured as excess over a size-matched control, engression appears to extrapolate better than the plain net on pseudo-records (−0.56 against +0.11 points). In raw error, it never beats the plain net on either test, and at real records beyond 3 °C it falls further behind (5.4% against 4.4% in the heat dome).
+Finer conclusions depend on the metric. Scoring extrapolation as excess error over a size-matched control, which is meant to isolate it, lowers that agreement to 0.40 [0.29, 0.56] and makes engression look better than the L2 net. In raw error engression does not beat the L2 net on either test.
 
-Engression's theoretical trust range was fixed from training data before any test, with a median of 6.0 °C. The observed break in its real-record error falls at 5.75 °C. The bootstrap interval for the break spans 0–5.75 °C, and every hour beyond 2.2 °C past the record comes from one weather event, so this match is suggestive only. With one- and two-year training windows the break did not meet the pre-set replication rule (5.4).
-
-The protocol and its amendment were committed publicly before the relevant models were fitted, and every hypothesis is reported.
+Two pre-registered checks did not support our expectations. Engression's trust range, derived from its theory and fitted before testing (median 6.0 °C), sat close to the break in its error during the 2021 heat dome (5.75 °C), the only event far past the record, but the match did not replicate with one- or two-year training windows. With one year of training the L2 net failed on ordinary hot hours too (median in-range error 17.2%); without the linear time-trend input its median in-range error was 3.4%. Smooth models extrapolate along every input, time included.
 
 ## 1. Introduction
 
 Grid operators need accurate forecasts most when temperatures break records, which is exactly when the forecasting model has never seen comparable inputs. Tree ensembles predict a constant beyond their training range. Neural nets and parametric models can continue a trend. Methods built for extrapolation claim more: engression (Shen & Meinshausen, 2024) proves that, under a pre-additive noise model, it recovers the true function up to a known distance past the training maximum.
 
-Such claims are almost always tested artificially, by training on the cooler part of the data and testing on the hotter part. Engression's own real-data tests use quantile splits of a predictor. An artificial split differs from a real record. Real record heat arrives with multi-day persistence, warm nights, conservation appeals and stressed supply, and none of these appear in an ordinary hot hour held out from a normal summer. Studies of image classifiers found that robustness to synthetic shifts barely predicts robustness to natural ones (Taori et al., 2020). Whether this holds for regression extrapolation in forecasting has not been tested.
+Such claims are almost always tested artificially, by training on the cooler part of the data and testing on the hotter part. The real-data experiments of Shen & Meinshausen (2024) split the data at quantiles of a predictor. An artificial split differs from a real record. Real record heat arrives with multi-day persistence, warm nights, conservation appeals and stressed supply, and none of these appear in an ordinary hot hour held out from a normal summer. Studies of image classifiers found that robustness to synthetic shifts barely predicts robustness to natural ones (Taori et al., 2020). Whether this holds for regression extrapolation in forecasting has not been tested.
 
 We test it on real record heat in grid demand. Our contributions:
 
-1. A matched design. It compares pseudo-records with real records at the same distance past the training maximum, and it uses a size-matched control to separate extrapolation from the loss of training data.
-2. Evidence that the artificial test predicts the coarse ranking between model classes: trees fail and neural nets hold.
-3. Evidence that finer comparisons depend on how extrapolation error is measured. Excess error over a size-matched control favours engression, while raw error does not, and real records widen the raw gap.
-4. A first test of a published extrapolation guarantee at a natural extreme. The theory-derived trust range, fixed in advance, sits close to the observed break, but on one event.
-5. A public, pre-registered benchmark of 20 record excursions across 11 operators, with code and data pointers.
+1. A matched design that compares pseudo-records with real records at the same distance past the training maximum, with a size-matched control to separate extrapolation from the loss of training data.
+2. A direct measure of transfer. Ranked by raw error, models keep their order from the artificial test to real records in most operator-years (mean rank correlation 0.71); trees fail and neural nets hold.
+3. Evidence that the metric decides finer comparisons. Control-adjusted scoring transfers less well (0.40) and favours engression, which raw error does not.
+4. A pre-registered test of a published extrapolation guarantee at natural extremes. The trust range matched the observed break in one event and did not replicate under shorter training windows.
+5. A second extrapolation axis. With short training windows, a time-trend input pushes smooth models outside their training range on every test hour, and they fail far from any record heat.
+6. A public, pre-registered benchmark of 20 record excursions across 11 operators, with code and data pointers.
 
 ## 2. Related work
 
 **Records relative to the training period.** Zhang, Fischer, Zscheischler & Engelke (2026, Science Advances) define records against the training period of AI weather models. They show that these models underestimate record-breaking extremes more as the exceedance grows, while physics-based models do not. We apply the same idea of a record to demand forecasting and add an artificial-versus-real comparison.
 
-**Artificial versus natural shift.** Taori et al. (2020) showed that robustness to synthetic corruptions predicts little about natural distribution shift in image classification. Vegur & Bhasme (2026, arXiv 2612.05740) found that synthetic corruptions understate real shift for conformal coverage in segmentation. Lawal et al. (2026, arXiv 2610.35356) built graded artificial shifts and found method rankings indistinguishable under hard shift. We study regression extrapolation instead, with natural extremes as the test.
+**Artificial versus natural shift.** Taori et al. (2020) showed that robustness to synthetic corruptions predicts little about natural distribution shift in image classification. Vegur & Bhasme (2026, arXiv 2612.05740) found that synthetic corruptions understate real shift for conformal coverage in segmentation. Lawal et al. (2026, arXiv 2610.35356) evaluated uncertainty methods for engineering regression on a ladder of artificial shifts. Under hard shift they detected no systematic difference in method ranks, and gains on source validation did not predict hard-shift improvement (Spearman 0.04). We ask the analogous question for point forecasts, with natural extremes rather than constructed splits as the test (Section 5.5).
 
-**Load forecasting under extreme heat.** Lu et al. (2026, Nature Communications) benchmark load forecasting under heat and cold waves on 80 datasets, but do not compare artificial and natural extrapolation. Hong & Fan (2016) review probabilistic load forecasting.
+**Load forecasting under extreme heat.** Lu et al. (2026, Nature Communications) benchmark load forecasting under heat and cold waves, but do not compare artificial and natural extrapolation. Hong & Fan (2016) review probabilistic load forecasting.
 
-**Extrapolation methods.** Engression (Shen & Meinshausen, 2024) has been extended to time series (arXiv 2612.01577), but its trust range had not been tested at natural extremes. Linear-leaf gradient boosting (Shi et al., 2019) extrapolates linearly within its last leaf. LightGBM (Ke et al., 2017) is a standard tool in load forecasting.
+**Extrapolation methods.** Engression (Shen & Meinshausen, 2024) has been applied to time-series forecasting (Chakraborty et al., 2026), but its trust range had not been tested at natural extremes. Linear-leaf gradient boosting (Shi et al., 2019) extrapolates linearly within its last leaf. LightGBM (Ke et al., 2017) is a standard tool in load forecasting.
 
 ## 3. Data
 
@@ -92,6 +91,8 @@ The median δ* is 5.97 °C (range 4.74–6.89). Our engression model uses all fe
 - The original protocol (commit 4424c1c) studied label-free harm monitors.
 - Two exploratory pilots, with LightGBM and the operator forecasts, then motivated the present question.
 - Amendment 1 (commit 7bf56e5) was public before any engression or cooling-degree model was fitted. It registered H1–H3 and a kill rule (Table 1).
+- Amendment 2 (commit 37b8bf0) registered the shorter-window robustness check (R1–R3, Section 5.4) before any fit under those windows.
+- Amendment 3 (commit 5d5e636) registered the transfer correlation (Section 5.5) and the trend diagnosis (Section 5.4) before any new fit.
 
 ## 5. Results
 
@@ -200,7 +201,7 @@ With a three-year window, every hour beyond 2.2 °C past the record comes from t
 
 **The one-year failure (Amendment 3, analysis B).** To test whether the one-year L2 net fails because the linear time-trend feature always lies outside a one-year training range, we refitted the L2 net and engression for all 24 one-year operator-years (3,000 steps, 5 seeds), once with the trend feature removed (B1) and once with it clipped to its training maximum at test time (B2). The pre-set rule was that the hypothesis is supported if the L2 net's median in-range hot-hour error falls below 6% in B1 or B2. The median over operator-years of the L2 net's in-range error is 17.21% in the original fits, 3.40% in B1 (range 2.38–6.21%, below 6% in 23 of 24 operator-years) and 8.10% in B2 (below 6% in 9 of 24). The hypothesis is supported through B1. Engression's median in-range error is 6.08% originally, 3.18% in B1 and 4.03% in B2. Pooled over the 476 real-record hours, the L2 net's error is 14.24% originally, 2.93% in B1 and 7.00% in B2, and engression's is 7.07%, 2.81% and 4.08%. Clipping therefore removes only part of the problem. The R1–R3 results above are for the original fits, which we leave unchanged. The practical point is that with short training windows a time-trend input can break a smooth model away from any record heat, and trees are protected by their flat extrapolation.
 
-The coarse ranking therefore survives at two years and for LightGBM's ratio at one year. The comparison between engression and the L2 net, and the match to the trust range, do not replicate in a way that supports either claim.
+The coarse ranking therefore survives at two years, and at one year for LightGBM's ratio. As an exploratory comparison, the one-year L2 net without the trend input has a real-record error of 2.93%, against LightGBM's 9.01%, so the coarse ranking also holds at one year once the trend problem is removed. The comparison between engression and the L2 net, and the match to the trust range, do not replicate in a way that supports either claim.
 
 ### 5.5 Does the artificial test predict real records?
 
@@ -219,13 +220,15 @@ With raw errors, the artificial test ranks the five models in the same order as 
 
 ## 6. Discussion
 
-**What the artificial test is good for.** It separated model classes correctly. Trees that predict a constant beyond their range lose badly, while smooth models hold up. A utility can run it cheaply on its own history before the next record arrives.
+**What the artificial test is good for.** It separates model classes. Trees, which predict a constant beyond their training range, lose badly at real records, and smooth models hold up. Ranked by raw error, the artificial order of the five models agreed closely with the real order (rank correlation at least 0.7) in 9 of 13 operator-years. A utility can run the test on its own history before the next record arrives.
 
-**Where it needs care.** Within a model class, conclusions depend on the metric. Excess error over a size-matched control, the natural way to isolate extrapolation, rewarded engression partly because its control model was worse, not because its extrapolation was better. In raw error the plain net matched or beat it. Real records widened that gap rather than reversing it. We suggest reporting both raw error and control-adjusted error whenever extrapolation methods are compared on artificial splits.
+**Where it needs care.** Excess error over a size-matched control is the natural way to isolate extrapolation, yet it predicted real-record rankings worse than raw error did (0.40 against 0.71). It rewarded engression partly because engression's control model was worse, not because its extrapolation was better. In raw error the L2 net matched or beat engression on both tests in the main analysis. We suggest reporting raw error alongside any control-adjusted score when extrapolation methods are compared on artificial splits.
 
-**A theory-derived trust range.** Engression's trust range can be computed from training data alone. In the one event long enough to test it, the 2021 heat dome, the computed range sat close to where error actually turned up. Shorter training windows did not replicate it (Section 5.4). If it holds on more events, operators would gain a data-driven "do not trust past here" limit before a record arrives. With one event, it is a lead, not a result.
+**The trust range.** Engression's trust range can be computed from training data alone, which would give operators a "do not trust past here" limit before a record arrives. In the 2021 heat dome the computed range sat close to where error turned up, but with one- and two-year windows the break moved or its interval included zero. On present evidence the match is a coincidence of one event, not a usable limit.
 
-**For forecasting practice.** The common default, gradient-boosted trees, should not be trusted past the training maximum without a smooth fallback.
+**Time is an input too.** The one-year failure came from the linear time trend: each test hour lies past the end of a one-year training period, so a smooth model extrapolates in time even on a mild day. Removing the trend fixed it; clipping it fixed only part. Record heat often coincides with load growth, so studies of temperature extrapolation should check which other inputs are also outside their training range.
+
+**For forecasting practice.** Gradient-boosted trees should not be trusted past the training maximum without a smooth fallback, and smooth fallbacks should not carry an unbounded trend input.
 
 **Gulf relevance.** Gulf grids routinely operate above 45 °C and keep setting records. Our one Gulf series, Sharjah 2020–21, holds a single day beyond its earlier record, too few to test.
 
@@ -252,22 +255,24 @@ Amendments 2 and 3 were written after the main results were seen. Each was commi
 - Observed temperature flatters every model relative to operational practice.
 - EIA-930 data faults were not corrected.
 - The δ* estimate varies little across very different climates and was not validated on synthetic data.
+- The three-year models keep the trend input. We did not refit them without it, so the main results may also carry some trend extrapolation.
+- In Section 5.5 the intervals hold the artificial score fixed, and the neural nets have one pseudo-record seed, so the uncertainty is understated.
 
 ## 8. Reproducibility and AI use
 
-The code, pre-registration, amendment, pilot reports, event list and result tables are at github.com/muzammil-labs/record-heat-monitors (pushed before posting). The author used Claude (Anthropic) for literature search, code and drafting. The author designed the study, checked every number against the result files, and is responsible for the content.
+The code, pre-registration, amendments, pilot reports, event list and result tables are at github.com/muzammil-labs/record-heat-monitors (pushed before posting). The author used Claude (Anthropic) for literature search, code and drafting. The author designed the study, checked every number against the result files, and is responsible for the content.
 
 ## References
 
 - Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. JASA 102, 359–378. doi:10.1198/016214506000001437
 - Hong, T., & Fan, S. (2016). Probabilistic electric load forecasting: a tutorial review. Int. J. Forecasting 32, 914–938. doi:10.1016/j.ijforecast.2015.11.011
 - Ke, G., et al. (2017). LightGBM: a highly efficient gradient boosting decision tree. NeurIPS.
-- Lawal, et al. (2026). arXiv:2610.35356.
-- Lu, et al. (2026). Nature Communications 17, 10041. doi:10.1038/s41467-026-77014-0
-- Shen, X., & Meinshausen, N. (2024). Engression: extrapolation through the lens of distributional regression. JRSSB. doi:10.1093/jrsssb/qkae108
+- Lawal, A., Pasbanigoloojeh, R., & Bilbis, A. L. (2026). Benchmarking uncertainty quantification for engineering regression under graded distribution shift. arXiv:2610.35356.
+- Lu, N., Qin, D., Zhou, Y., Bai, L., Wen, Q., et al. (2026). Electricity load forecasting under extreme heat and cold waves. Nature Communications. doi:10.1038/s41467-026-77014-0
+- Shen, X., & Meinshausen, N. (2024). Engression: extrapolation through the lens of distributional regression. Journal of the Royal Statistical Society Series B. doi:10.1093/jrsssb/qkae108
 - Shi, Y., Li, J., & Li, Z. (2019). Gradient boosting with piece-wise linear regression trees. IJCAI. doi:10.24963/ijcai.2019/476
-- Taori, R., et al. (2020). Measuring robustness to natural distribution shifts in image classification. NeurIPS.
+- Taori, R., Dave, A., Shankar, V., Carlini, N., Recht, B., & Schmidt, L. (2020). Measuring robustness to natural distribution shifts in image classification. NeurIPS. arXiv:2007.00644
 - U.S. Energy Information Administration. Hourly Electric Grid Monitor (EIA-930). https://www.eia.gov/electricity/gridmonitor/ (accessed 12 Dec 2026).
-- Vegur, & Bhasme (2026). arXiv:2612.05740.
+- Vegur, N., & Bhasme, M. M. (2026). Synthetic corruptions understate class-wise conformal failures under real shift. arXiv:2612.05740.
 - Zhang, Z., Fischer, E. M., Zscheischler, J., & Engelke, S. (2026). Physics-based models outperform AI weather forecasts of record-breaking extremes. Science Advances. doi:10.1126/sciadv.aec1433
-- arXiv:2612.01577 (2026). Engression for time series.
+- Chakraborty, T., Majumdar, N., VS, M., & Younes, G. (2026). Engression: modeling principles, recent advances, and applications to time series forecasting. arXiv:2612.01577.
