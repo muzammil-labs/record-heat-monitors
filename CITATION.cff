@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Do artificial extrapolation tests predict performance at record heat and cold? A pre-registered check on 12 US grid operators"
+type: software
+authors:
+  - family-names: Muzammil
+    given-names: Mohammed
+    email: mohdmuzammil.dev@gmail.com
+    affiliation: "Lords Institute of Engineering and Technology, Hyderabad"
+version: "3.10"
+date-released: "2026-12-14"
+repository-code: "https://github.com/muzammil-labs/record-heat-monitors"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - electricity demand forecasting
+  - extrapolation
+  - distribution shift
+  - record heat
+  - pre-registration
+  - engression
+abstract: "A pre-registered test of whether holding out the most extreme part of the training data predicts how demand forecasting models behave at real record heat and cold, using hourly EIA-930 demand for 12 US grid operators (2018-2024). The artificial test reliably flags the model that fails at records (LightGBM with constant leaves); beyond that, its advantage over ordinary in-range accuracy is not established."

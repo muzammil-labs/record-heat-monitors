@@ -2,8 +2,8 @@
 
 Do tests that hold out the hottest part of the training data predict how a demand forecast behaves at a **real** record heat wave? This repository holds a pre-registered study on hourly data from 12 US grid operators (EIA-930, 2018–2024).
 
-**Paper:** `paper/draft.md` (preprint; DOI to be added)
-**Author:** [Author name], Lords Institute of Engineering and Technology, Hyderabad
+**Paper:** [`paper/latex/paper.pdf`](paper/latex/paper.pdf) (source `paper/draft.md`; preprint, not peer reviewed). Cite via `CITATION.cff`.
+**Author:** Mohammed Muzammil, Lords Institute of Engineering and Technology, Hyderabad (mohdmuzammil.dev@gmail.com)
 
 ## Main findings (3-year training window)
 
@@ -58,4 +58,4 @@ The author used Claude (Anthropic) for literature search, code and drafting. The
 
 ## Licence
 
-Code: MIT. Text and figures: CC BY 4.0.
+Code: MIT (`LICENSE`). Text, figures and result tables: CC BY 4.0 (`LICENSE-CC-BY-4.0.md`).
