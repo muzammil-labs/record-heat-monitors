@@ -17,7 +17,7 @@
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \title{Do artificial extrapolation tests predict performance at real record heat? Evidence from US grid operators}
 \author{[Author name]\\Lords Institute of Engineering and Technology, Hyderabad}
-\date{Draft v3.5, 13 December 2026. Not peer reviewed.}
+\date{Draft v3.6, 13 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,7 @@ Electricity demand forecasts matter most on days hotter than any in the model\te
 
 We use hourly EIA-930 demand for 12 US grid operators (2018--2024), NOAA station temperature and each operator\textquotesingle s own day-ahead forecast. With a three-year training window, 13 operator-years contain 175 record hours from 14 weather events. We compare LightGBM, LightGBM with linear leaves, a cooling-degree regression, a neural net trained with squared error (the L2 net) and engression, a distributional method whose extrapolation range is proven for a univariate pre-additive noise model. The protocol and its first amendment were pushed publicly before any engression fit; Amendments 2 and 3 were committed locally before the analyses they govern.
 
-The artificial check gets the coarse picture right. At real records LightGBM\textquotesingle s error more than doubles (10.6\% against 4.5\% on in-range hot hours), while the L2 net\textquotesingle s does not change (3.9\% against 3.9\%). Ranked by raw error, the five models\textquotesingle{} order on pseudo-records matches their order at real records with a mean within-operator-year Spearman correlation of 0.71 {[}0.52, 0.78{]} (permutation p = 0.0002), against 0.42 for ranking by ordinary in-range hot-hour error; the difference, 0.29 {[}0.04, 0.39{]}, shows that the artificial test carries information beyond in-range accuracy (exploratory comparison).
+The artificial check gets the coarse picture right. At real records LightGBM\textquotesingle s error more than doubles (10.6\% against 4.5\% on in-range hot hours), while the L2 net\textquotesingle s does not change (3.9\% against 3.9\%). Ranked by raw error, the five models\textquotesingle{} order on pseudo-records matches their order at real records with a mean within-operator-year Spearman correlation of 0.71 {[}0.52, 0.78{]}, against 0.42 for ranking by ordinary in-range hot-hour error. Most of that advantage comes from catching LightGBM\textquotesingle s flat extrapolation: among the other four models the artificial test (0.49) ranks no better than in-range accuracy (0.45), though both beat a fixed model ordering (exploratory comparisons).
 
 Finer conclusions depend on the metric. Scoring extrapolation as excess error over a size-matched control, which is meant to isolate it, lowers that agreement to 0.40, makes engression look better than the L2 net, and doubles the error cost of choosing a model by the score (2.32 against 1.11 points above the best model). With three-year training, engression does not beat the L2 net in raw error on either test; with two-year training it does at real records (4.41\% against 4.82\%, overlapping intervals).
 
@@ -202,7 +202,7 @@ Outcome
 Kill rule & Engression beats cooling-degree on pseudo-records at 2--5 °C & Not triggered: better by 3.46 points {[}3.23, 3.69{]} \\
 H1 & Engression\textquotesingle s pseudo-record excess at 2--5 °C at least 30\% below both LightGBM and the L2 net & Met on the registered metric (−0.56 against +7.53 and +0.11). Degenerate against the L2 net, whose excess is near zero; in raw error engression is not better (5.1). \\
 H2 & Engression\textquotesingle s real-record error flat (≤1.2× in-range) up to δ*, median 5.97 °C; breakpoint within ±1 °C of δ* & Not confirmed. First run (800 steps): break at 4.25 °C, outside ±1 °C. Rerun at 3,000 steps after seeing this: 5.75 °C, interval 0--5.75 °C, one event beyond 2.2 °C (5.3). \\
-H3 & Engression\textquotesingle s advantage over LightGBM smaller at real records than at pseudo-records & Registered without a direction. Engression leads LightGBM by 8.09 points in pseudo-record excess (+7.53 against −0.56) and by 6.05 points in raw real-record error (10.59 against 4.54); the metrics differ, so this is descriptive. \\
+H3 & Engression\textquotesingle s advantage over LightGBM, compared between real records and pseudo-records (no direction registered) & Registered without a direction. Engression leads LightGBM by 8.09 points in pseudo-record excess (+7.53 against −0.56) and by 6.05 points in raw real-record error (10.59 against 4.54); the metrics differ, so this is descriptive. \\
 \end{longtable}
 
 \hypertarget{pseudo-records}{%
@@ -410,14 +410,16 @@ With raw errors, the artificial test ranks the five models in the same order as 
 
 \textbf{Against an in-range baseline (exploratory, not registered).} Raw-error agreement could simply mean that a model that is accurate in a given summer is accurate on that summer\textquotesingle s record hours too. To check, we ranked the five models by their full-data error on in-range hot hours of the test year instead. That ranking agrees with real-record ranks at a mean within-operator-year rho of 0.42 {[}0.30, 0.61{]} (pooled 0.50), and reaches 0.7 in 2 of 13 operator-years. The pseudo-record ranking is ahead by 0.29 {[}0.14, 0.34{]}. In a regression of real-record rank on both rankings, the coefficient on pseudo-record rank is 0.68 and on in-range rank 0.06. The artificial test therefore carries information about extrapolation that ordinary hot-hour accuracy does not.
 
-\textbf{Joint uncertainty and a null.} The intervals above hold the artificial and in-range scores fixed. Resampling all three sources together (weather events for real records, operator-days for pseudo-records and test days for in-range hours; 400 draws) widens them: the pseudo-record agreement is 0.71 {[}0.52, 0.78{]}, the in-range agreement 0.42 {[}0.23, 0.63{]}, and the difference 0.29 {[}0.04, 0.39{]}, which still excludes zero. Permuting the model labels of the artificial score within each operator-year gives a null mean of 0.00 and a one-sided p-value of 0.0002 for the observed 0.71.
+\textbf{Joint uncertainty and a null.} The intervals above hold the artificial and in-range scores fixed. Resampling all three sources together (weather events for real records, operator-days for pseudo-records and test days for in-range hours; 400 draws) widens them: the pseudo-record agreement is 0.71 {[}0.52, 0.78{]}, the in-range agreement 0.42 {[}0.23, 0.63{]}, and the difference 0.29 {[}0.04, 0.39{]}, which still excludes zero. Permuting the model labels of the artificial score within each operator-year gives a null mean of 0.00, and none of 5,000 permutations reached the observed 0.71. This null is weak, because LightGBM is last on both tests in almost every operator-year.
 
-\textbf{Choosing a model.} A utility would use the test to pick one model. Picking, in each operator-year, the model with the lowest pseudo-record raw error gives a mean real-record error of 3.35\%, 1.11 points above the best model in hindsight (2.25\%), and picks the best model in 5 of 13 operator-years. Picking by in-range error gives 3.48\% (1.24 points), and always using the L2 net gives 3.43\% (1.18). Picking by excess over the control gives 4.57\% (2.32 points). The artificial test, scored in raw error, is therefore a safe selection rule, but its gain over always choosing a smooth neural model is small; scored as excess over a control, it is a poor one. Each operator-year ranks only five models, and the neural nets have a single pseudo-record seed, so a single operator-year\textquotesingle s rho is noisy; we did not test the three smooth models separately.
+\textbf{Without LightGBM.} With LightGBM removed, the four remaining models give a mean within-operator-year rho of 0.49 {[}0.35, 0.67{]} for the pseudo-record ranking and 0.45 {[}0.26, 0.74{]} for the in-range ranking; the difference, 0.05 {[}−0.15, 0.16{]}, includes zero. Both beat a fixed ordering taken from the other operator-years\textquotesingle{} pseudo-record errors (0.20 {[}−0.03, 0.47{]}; the pseudo-record ranking is ahead of it by 0.29 {[}0.07, 0.48{]}), and 5 of 5,000 label permutations reach 0.49. The pseudo-record test therefore carries operator-year-specific information about the smooth models, but no more than ordinary hot-hour accuracy does; its advantage over in-range accuracy comes from identifying LightGBM. The pooled orderings also differ in one place: engression is ahead of the L2 net on pseudo-records (4.25\% against 4.65\%) and behind it at real records (4.07\% against 3.43\%; means over operator-years).
+
+\textbf{Choosing a model.} A utility would use the test to pick one model. Averaged over operator-years (not pooled over hours as in Table 2), picking, in each operator-year, the model with the lowest pseudo-record raw error gives a mean real-record error of 3.35\%, 1.11 points above the best model in hindsight (2.25\%), and picks the best model in 5 of 13 operator-years. Picking by in-range error gives 3.48\% (1.24 points), and always using the L2 net gives 3.43\% (1.18). Picking by excess over the control gives 4.57\% (2.32 points). The artificial test, scored in raw error, is therefore a safe selection rule, but its gain over always choosing a smooth neural model is small; scored as excess over a control, it is a poor one. Each operator-year ranks only five models, and the neural nets have a single pseudo-record seed, so a single operator-year\textquotesingle s rho is noisy; we did not test the three smooth models separately.
 
 \hypertarget{discussion}{%
 \section*{6. Discussion}\label{discussion}}
 
-\textbf{What the artificial test is good for.} It separates model classes. Trees, which predict a constant beyond their training range, lose badly at real records, and smooth models hold up. Ranked by raw error, the artificial order of the five models agreed closely with the real order (rank correlation at least 0.7) in 9 of 13 operator-years, and better than a ranking by in-range accuracy (0.71 against 0.42; difference 0.29 {[}0.04, 0.39{]}). As a rule for choosing one model it is safe but gains little over always choosing the L2 net. A utility can run the test on its own history before the next record arrives.
+\textbf{What the artificial test is good for.} It separates model classes. Trees, which predict a constant beyond their training range, lose badly at real records, and smooth models hold up. Ranked by raw error, the artificial order of the five models agreed closely with the real order (rank correlation at least 0.7) in 9 of 13 operator-years, and better than a ranking by in-range accuracy (0.71 against 0.42). That advantage comes from flagging the model class that cannot extrapolate: among the four smooth or piecewise-linear models, the artificial test ranks no better than in-range accuracy (0.49 against 0.45) and gets engression and the L2 net the wrong way round. As a rule for choosing one model it is safe but gains little over always choosing the L2 net. Our pseudo-record hours come from the test summer itself; running the test on a past summer, as a utility would, is untested.
 
 \textbf{Where it needs care.} Excess error over a size-matched control is the natural way to isolate extrapolation, yet it predicted real-record rankings worse than raw error did (0.40 against 0.71). It rewarded engression partly because engression\textquotesingle s control model was worse, not because its extrapolation was better. In raw error the L2 net matched or beat engression on both tests in the main analysis. We suggest reporting raw error alongside any control-adjusted score when extrapolation methods are compared on artificial splits.
 
@@ -451,15 +453,13 @@ Amendments 2 and 3 were written after the main results were seen. Each was commi
 \begin{itemize}
 \tightlist
 \item
-  The exploratory engression pilot used 800 training steps, while the amendment planned about 3,000. All reported results use 3,000 steps: 5 seeds for real records, one seed for pseudo-records rather than the three planned. Both runs are disclosed, and the H2 breakpoint differs between them (4.25 °C against 5.75 °C).
+  The first registered run used 800 training steps; Amendment 1 fixes no step count (a working plan, not registered, said about 3,000). All reported results use 3,000 steps: 5 seeds for real records, one seed for pseudo-records rather than the three planned. The H2 breakpoint differs between the runs (4.25 °C against 5.75 °C; see 5.3).
 \item
   Demand lags are 48 h and 168 h, not 24 h, so the forecasts are truly day-ahead.
 \item
   Leave-one-event-out estimates were replaced by leave-one-operator-out within the dome. Outside the dome, no single event dominates.
 \item
   Pseudo-record intervals resample operator-days, not weather events as Amendment 1 specified.
-\item
-  The step count of the neural models was raised from 800 to 3,000 after the first run of H1--H3 (see 5.3).
 \end{itemize}
 
 \textbf{Exploratory, not confirmatory.}
@@ -471,7 +471,7 @@ Amendments 2 and 3 were written after the main results were seen. Each was commi
 \item
   The linear-leaf observation is exploratory.
 \item
-  The in-range baseline, joint bootstrap, permutation test and model-selection comparison in Section 5.5 were added after an independent review and are exploratory.
+  The in-range baseline, joint bootstrap, permutation tests, LightGBM-excluded analysis, fixed-order baseline and model-selection comparison in Section 5.5 were added after two independent reviews and are exploratory.
 \end{itemize}
 
 \textbf{Limitations.}
@@ -495,7 +495,7 @@ Amendments 2 and 3 were written after the main results were seen. Each was commi
 \hypertarget{reproducibility-and-ai-use}{%
 \section*{8. Reproducibility and AI use}\label{reproducibility-and-ai-use}}
 
-The code, pre-registration, amendments, pilot reports, event list and result tables are at github.com/muzammil-labs/record-heat-monitors (pushed before posting). The author used Claude (Anthropic) for literature search, code and drafting. The author designed the study, checked every number against the result files, and is responsible for the content.
+The pre-registration, amendments, pilot reports, analysis code (\texttt{src/analysis/}), event list and result tables are at github.com/muzammil-labs/record-heat-monitors. The author used Claude (Anthropic) for literature search, code and drafting. The author designed the study, checked every number against the result files, and is responsible for the content.
 
 \begin{thebibliography}{99}
 \bibitem{r0} Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. JASA 102, 359–378. doi:10.1198/016214506000001437

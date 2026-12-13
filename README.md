@@ -13,7 +13,7 @@ Do tests that hold out the hottest part of the training data predict how a deman
 | Plain neural net (L2 loss) | 3.9% (3.9%) | 4.4% |
 | Engression | 4.5% (4.0%) | 5.4% |
 
-- **The artificial test predicts real-record rankings.** Ranked by raw error, pseudo-record results order the five models like real records do (mean within-operator Spearman 0.71 [0.52, 0.78]), better than ordinary in-range accuracy does (0.42). Tree ensembles fail past the training range; neural nets hold.
+- **The artificial test predicts real-record rankings.** Ranked by raw error, pseudo-record results order the five models like real records do (mean within-operator Spearman 0.71 [0.52, 0.78]), better than ordinary in-range accuracy does (0.42). That advantage comes from flagging tree ensembles, which fail past the training range; among the other four models the test ranks no better than in-range accuracy (0.49 against 0.45).
 - **The metric changes the finer ranking.** Error relative to a size-matched control transfers worse (0.40), favours engression, and doubles the cost of choosing a model by it.
 - **Two expectations not confirmed.** Engression's theory-derived trust range was not confirmed at real records. With one-year training the neural net failed even on ordinary hot hours because its time-trend input was outside the training range; removing it fixed the failure.
 
@@ -24,6 +24,7 @@ Do tests that hold out the hottest part of the training data predict how a deman
 | `PREREGISTRATION.md` | Original protocol (data, events, models, monitors) | commit 4424c1c, 13 Dec 2026 02:40 IST, before any model was trained |
 | `AMENDMENT-1.md` | Engression trust-range test (H1–H3, kill rule) | commit 7bf56e5, before any engression fit |
 | `AMENDMENT-2.md` | 1- and 2-year training-window robustness check | commit 37b8bf0, before any fit under those windows (first pushed 13 Dec 2026, evening) |
+| `AMENDMENT-4.md` | Cold records, trend-free main models, three pseudo-record seeds | commit d990d31, pushed before any fit |
 | `AMENDMENT-3.md` | Transfer correlation and time-trend diagnosis | commit 5d5e636, before any new fit (first pushed 13 Dec 2026, evening) |
 | `PILOT2.md` | Exploratory pilot report and its deviations | after the pilot |
 
@@ -31,6 +32,7 @@ Deviations from these documents are listed in Section 7 of the paper.
 
 ## Contents
 
+- `src/analysis/`: data building, model fitting and window/diagnostic drivers (`pilot2_lib.py` holds the models and the trust-range fit).
 - `src/monitors.py`: label-free harmful-shift monitors (Amoukou et al. 2024 reimplementation, range check, KS test).
 - `results/`:
   - `events.csv`: the 20 record-heat excursions.

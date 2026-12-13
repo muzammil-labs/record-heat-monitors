@@ -68,7 +68,7 @@ head = r"""\documentclass[11pt]{article}
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \title{Do artificial extrapolation tests predict performance at real record heat? Evidence from US grid operators}
 \author{[Author name]\\Lords Institute of Engineering and Technology, Hyderabad}
-\date{Draft v3.5, 13 December 2026. Not peer reviewed.}
+\date{Draft v3.6, 13 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}
