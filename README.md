@@ -13,9 +13,12 @@ Do tests that hold out the hottest part of the training data predict how a deman
 | Plain neural net (L2 loss) | 3.9% (3.9%) | 4.4% |
 | Engression | 4.5% (4.0%) | 5.4% |
 
-- **The artificial test predicts real-record rankings.** Ranked by raw error, pseudo-record results order the five models like real records do (mean within-operator Spearman 0.71 [0.52, 0.78]), better than ordinary in-range accuracy does (0.42). That advantage comes from flagging tree ensembles, which fail past the training range; among the other four models the test ranks no better than in-range accuracy (0.49 against 0.45).
-- **The metric changes the finer ranking.** Error relative to a size-matched control transfers worse (0.40), favours engression, and doubles the cost of choosing a model by it.
-- **Two expectations not confirmed.** Engression's theory-derived trust range was not confirmed at real records. With one-year training the neural net failed even on ordinary hot hours because its time-trend input was outside the training range; removing it fixed the failure.
+- **The artificial test flags the model that fails, and little more.** Holding out the hottest training days correctly flags LightGBM (constant leaves), which fails at real record heat and cold. Beyond that, with three pseudo-record seeds its ranking agrees with real records at 0.60 against 0.42 for ordinary in-range accuracy, and the joint interval for the difference [−0.05, 0.31] includes zero. Among the four smooth models it is no better than in-range accuracy (0.29 against 0.45).
+- **The metric matters.** Error relative to a size-matched control transfers worse than raw error, at heat and at cold.
+- **Cold records (Amendment 4)** show the same coarse ranking; a Winter Storm Uri sensitivity check with ERCOT's estimated load without load shed (Amendment 5) changes little.
+- **Not confirmed.** Engression's theory-derived trust range was not confirmed at real records. With one-year training the neural net failed even on ordinary hot hours because of its time-trend input; removing it fixed the failure.
+
+Full details and every number: `paper/draft.md` (current version) and `results/`.
 
 ## Pre-registration trail
 
