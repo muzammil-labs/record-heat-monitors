@@ -1,0 +1,33 @@
+section,item,model,value,lo,hi,n_units,note
+A_pairing1_raw_vs_raw,pooled rho (all op-year x model pairs),all,0.562,0.479,0.759,65,
+A_pairing1_raw_vs_raw,mean within-op-year rho (rank of 5 models),all,0.708,0.612,0.8,13,
+A_pairing1_raw_vs_raw,share of op-years with within rho>=0.7,all,0.692,,,13,
+A_pairing1_raw_vs_raw,min / median within-op-year rho,all,-0.1,0.8,,13,value = minimum within-op-year rho; lo column = median
+A_pairing2_excess_vs_ratio,pooled rho (all op-year x model pairs),all,0.241,0.11,0.427,65,
+A_pairing2_excess_vs_ratio,mean within-op-year rho (rank of 5 models),all,0.4,0.29,0.56,13,
+A_pairing2_excess_vs_ratio,share of op-years with within rho>=0.7,all,0.231,,,13,
+A_pairing2_excess_vs_ratio,min / median within-op-year rho,all,-0.5,0.5,,13,value = minimum within-op-year rho; lo column = median
+B_inrange_hot_error,B1,eng,3.184,1.966,5.15,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,B1,eng,3.219,,,24,pooled over hours
+B_real_record_error_pooled,B1,eng,2.807,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,B1,eng,24.0,,,24,count of op-years
+B_inrange_hot_error,B1,mlp,3.401,2.377,6.206,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,B1,mlp,3.731,,,24,pooled over hours
+B_real_record_error_pooled,B1,mlp,2.932,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,B1,mlp,23.0,,,24,count of op-years
+B_inrange_hot_error,B2,eng,4.032,1.929,9.406,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,B2,eng,4.328,,,24,pooled over hours
+B_real_record_error_pooled,B2,eng,4.079,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,B2,eng,19.0,,,24,count of op-years
+B_inrange_hot_error,B2,mlp,8.102,3.756,14.487,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,B2,mlp,7.535,,,24,pooled over hours
+B_real_record_error_pooled,B2,mlp,7.002,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,B2,mlp,9.0,,,24,count of op-years
+B_inrange_hot_error,current,eng,6.08,2.8,19.623,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,current,eng,6.969,,,24,pooled over hours
+B_real_record_error_pooled,current,eng,7.07,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,current,eng,12.0,,,24,count of op-years
+B_inrange_hot_error,current,mlp,17.213,5.588,34.766,24,median over operator-years of per-op-year mean error %; lo/hi = min/max
+B_inrange_hot_error_pooled,current,mlp,14.203,,,24,pooled over hours
+B_real_record_error_pooled,current,mlp,14.244,,,24,pooled over 476 record hours
+B_ops_inrange_below_6pct,current,mlp,1.0,,,24,count of op-years

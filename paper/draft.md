@@ -1,6 +1,6 @@
 # Do artificial extrapolation tests predict performance at real record heat? Evidence from US grid operators
 
-[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (Section 5.4: `results/paper1_numbers_window.csv`) (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
+[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (Section 5.4: `results/paper1_numbers_window.csv`; Section 5.5 and the trend paragraph in 5.4: `results/paper1_numbers_diag.csv`) (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
 
 ## Abstract
 
@@ -192,13 +192,30 @@ With a three-year window, every hour beyond 2.2 °C past the record comes from t
 | Segmented break in engression's error ratio (°C) | 2.50 [0, 3.25] | 5.75 [0, 6.50] |
 | Median trust range δ* (°C) | 6.05 | 6.00 |
 
-**R1 (coarse ranking).** At two years, the L2 net beats LightGBM (4.82% against 10.66%) and LightGBM's ratio is 1.91, so R1 holds. At one year, LightGBM's ratio is 2.01 but the L2 net is worse than LightGBM (14.24% against 9.01%), so R1 fails as written. The L2 net's one-year error is high on every hot in-range hour too (14.2%), and its error ratio to in-range hours is 0.96, so the failure is a general fit problem at one year of training and not a record effect. We have not diagnosed its cause.
+**R1 (coarse ranking).** At two years, the L2 net beats LightGBM (4.82% against 10.66%) and LightGBM's ratio is 1.91, so R1 holds. At one year, LightGBM's ratio is 2.01 but the L2 net is worse than LightGBM (14.24% against 9.01%), so R1 fails as written. The L2 net's one-year error is high on every hot in-range hour too (14.2%), and its error ratio to in-range hours is 0.96, so the failure is a general fit problem at one year of training and not a record effect. We test its cause below.
 
 **R2 (engression against the L2 net beyond 2 °C).** The L2 net's raw error minus engression's, pooled over hours more than 2 °C past the record, is +10.32 [3.58, 13.89] points at one year and +7.28 [2.64, 17.03] without the heat dome, so engression is ahead there, but this reflects the L2 net's general failure at one year. At two years it is −1.02 [−1.41, 1.98] with the heat dome and +0.64 [−2.48, 2.37] without it (10 hours, 3 events). The two-year interval spans zero both ways, so R2 is not settled.
 
 **R3 (trust range).** At one year the breakpoint is 2.50 °C, 3.55 °C below the median δ* of 6.05 °C and outside the registered ±1 °C. At two years it is 5.75 °C against 6.00 °C, inside ±1 °C, but its bootstrap interval includes 0. By the rule fixed in Amendment 2, R3 is not met at either window.
 
+**The one-year failure (Amendment 3, analysis B).** To test whether the one-year L2 net fails because the linear time-trend feature always lies outside a one-year training range, we refitted the L2 net and engression for all 24 one-year operator-years (3,000 steps, 5 seeds), once with the trend feature removed (B1) and once with it clipped to its training maximum at test time (B2). The pre-set rule was that the hypothesis is supported if the L2 net's median in-range hot-hour error falls below 6% in B1 or B2. The median over operator-years of the L2 net's in-range error is 17.21% in the original fits, 3.40% in B1 (range 2.38–6.21%, below 6% in 23 of 24 operator-years) and 8.10% in B2 (below 6% in 9 of 24). The hypothesis is supported through B1. Engression's median in-range error is 6.08% originally, 3.18% in B1 and 4.03% in B2. Pooled over the 476 real-record hours, the L2 net's error is 14.24% originally, 2.93% in B1 and 7.00% in B2, and engression's is 7.07%, 2.81% and 4.08%. Clipping therefore removes only part of the problem. The R1–R3 results above are for the original fits, which we leave unchanged. The practical point is that with short training windows a time-trend input can break a smooth model away from any record heat, and trees are protected by their flat extrapolation.
+
 The coarse ranking therefore survives at two years and for LightGBM's ratio at one year. The comparison between engression and the L2 net, and the match to the trust range, do not replicate in a way that supports either claim.
+
+### 5.5 Does the artificial test predict real records?
+
+The title question has so far been answered model class by model class. Amendment 3 (committed before any new fit) asks it directly. For each of the 13 three-year operator-years and each of the 5 models, we take the model's mean error on pseudo-record hours at least 2 °C past the cut-off as the artificial score, and its mean error on that operator-year's real record hours as the real score. Intervals resample weather events and recompute the real score; the artificial score is held fixed, so they understate the uncertainty on the artificial side. Source: `results/paper1_numbers_diag.csv`.
+
+**Table 4. Rank agreement between artificial and real tests (Spearman's rho).** Pairing 1 uses raw error on both sides. Pairing 2 uses excess over the size-matched control on the artificial side and the ratio to in-range error on the real side.
+
+| | Pairing 1: raw vs raw | Pairing 2: excess vs ratio |
+|---|---|---|
+| All 65 operator-year × model pairs | 0.56 [0.48, 0.76] | 0.24 [0.11, 0.43] |
+| Mean of within-operator-year rho (ranking the 5 models) | 0.71 [0.61, 0.80] | 0.40 [0.29, 0.56] |
+| Operator-years with within-year rho ≥ 0.7 (of 13) | 9 | 3 |
+| Within-year rho, median (minimum) | 0.80 (−0.10) | 0.50 (−0.50) |
+
+With raw errors, the artificial test ranks the five models in the same order as real records in most operator-years: the within-year rho is 0.71 on average, and 9 of 13 operator-years reach 0.7. The pooled rho of 0.56 also mixes model-class differences with operator-year differences. With excess-over-control and ratio-to-in-range scores, the agreement falls to 0.40 within operator-years and 0.24 pooled, and 3 of 13 operator-years reach 0.7. The metric that isolates extrapolation therefore predicts real-record rankings worse than raw error does, which agrees with the finding of Section 5.3. Each operator-year ranks only five models, and the neural nets have a single pseudo-record seed, so a single operator-year's rho is noisy; we did not test the three smooth models separately.
 
 ## 6. Discussion
 
@@ -213,6 +230,8 @@ The coarse ranking therefore survives at two years and for LightGBM's ratio at o
 **Gulf relevance.** Gulf grids routinely operate above 45 °C and keep setting records. Our one Gulf series, Sharjah 2020–21, holds a single day beyond its earlier record, too few to test.
 
 ## 7. Deviations and limitations
+
+Amendments 2 and 3 were written after the main results were seen. Each was committed before the fits it governs, and Amendment 3's analysis A reuses existing fits.
 
 **Deviations from the original protocol (PREREGISTRATION.md).**
 - The label-free monitor comparisons (Q1, Q2) are not reported here; they are left to future work.
