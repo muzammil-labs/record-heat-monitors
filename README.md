@@ -13,9 +13,9 @@ Do tests that hold out the hottest part of the training data predict how a deman
 | Plain neural net (L2 loss) | 3.9% (3.9%) | 4.4% |
 | Engression | 4.5% (4.0%) | 5.4% |
 
-- **Coarse ranking holds.** Artificial "pseudo-record" tests correctly predict that tree ensembles fail past the training range while neural nets hold.
-- **The metric changes the finer ranking.** Error relative to a size-matched control favours engression on pseudo-records. Raw error does not, and real records widen the gap.
-- **One suggestive match.** Engression's theoretical trust range, fixed from training data before testing (5.97 °C), sits near where its error actually turned upward (5.75 °C). Beyond 2.2 °C this rests on a single heat wave.
+- **The artificial test predicts real-record rankings.** Ranked by raw error, pseudo-record results order the five models like real records do (mean within-operator Spearman 0.71 [0.52, 0.78]), better than ordinary in-range accuracy does (0.42). Tree ensembles fail past the training range; neural nets hold.
+- **The metric changes the finer ranking.** Error relative to a size-matched control transfers worse (0.40), favours engression, and doubles the cost of choosing a model by it.
+- **Two expectations not confirmed.** Engression's theory-derived trust range was not confirmed at real records. With one-year training the neural net failed even on ordinary hot hours because its time-trend input was outside the training range; removing it fixed the failure.
 
 ## Pre-registration trail
 
@@ -23,7 +23,8 @@ Do tests that hold out the hottest part of the training data predict how a deman
 |---|---|---|
 | `PREREGISTRATION.md` | Original protocol (data, events, models, monitors) | commit 4424c1c, 13 Dec 2026 02:40 IST, before any model was trained |
 | `AMENDMENT-1.md` | Engression trust-range test (H1–H3, kill rule) | commit 7bf56e5, before any engression fit |
-| `AMENDMENT-2.md` | 1- and 2-year training-window robustness check | commit 37b8bf0, before any fit under those windows |
+| `AMENDMENT-2.md` | 1- and 2-year training-window robustness check | commit 37b8bf0, before any fit under those windows (first pushed 13 Dec 2026, evening) |
+| `AMENDMENT-3.md` | Transfer correlation and time-trend diagnosis | commit 5d5e636, before any new fit (first pushed 13 Dec 2026, evening) |
 | `PILOT2.md` | Exploratory pilot report and its deviations | after the pilot |
 
 Deviations from these documents are listed in Section 7 of the paper.
@@ -33,11 +34,11 @@ Deviations from these documents are listed in Section 7 of the paper.
 - `src/monitors.py`: label-free harmful-shift monitors (Amoukou et al. 2024 reimplementation, range check, KS test).
 - `results/`:
   - `events.csv`: the 20 record-heat excursions.
-  - `delta_star*.csv`: trust ranges, written before any test error was computed.
+  - `delta_star*.csv`: trust ranges, computed before any test error (committed together with the results).
   - `paper1_numbers*.csv`: every number quoted in the paper.
   - `robust_seed_spread.csv`: per-seed errors.
   - `paper1_figure1.png`: Figure 1.
-- `paper/`: the draft.
+- `paper/`: the draft (`draft.md`) and its LaTeX build (`latex/paper.pdf`).
 
 ## Data
 
