@@ -1,0 +1,189 @@
+section,item,model,value,lo,hi,n_units,note
+C1_cold,primary (shed windows excluded): record hours / events / in-range hours,all,182.0,,,13.0,8 weather events; 1553 in-range cold hours; hours >2C past: 9
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),lgbm,9.591483149926999,7.898719545220382,13.025237357278868,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,lgbm,5.054201022002016,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,lgbm,1.8977249041289068,1.5628028071767566,2.5771110607942243,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),lgbm_lin,7.319681119283644,6.381520712729897,8.728883796207707,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,lgbm_lin,4.499236126577064,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,lgbm_lin,1.626871965231201,1.4183564794552894,1.940081282830666,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),cdd,9.007015244627397,7.751466727860092,10.862641330744756,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,cdd,5.38180672714671,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,cdd,1.6736043676920882,1.4403093832337812,2.0184004891799296,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),mlp,5.509570933697031,3.9647006144076973,6.83234303997011,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,mlp,4.410753184529489,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,mlp,1.2491224748239356,0.8988715642293701,1.5490195787726764,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),eng,4.670715901321165,3.684731486375547,5.176744696295795,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,eng,3.795161552168725,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,eng,1.2307027875143046,0.9709024071109507,1.3640380324093373,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): cold-record error % (pooled hours),op,3.746486014499948,3.086639616468529,4.535777655433496,182.0,95% bootstrap over weather events
+C1_cold,primary (shed windows excluded): in-range cold error %,op,3.194061217911477,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,primary (shed windows excluded): ratio record/in-range,op,1.172953728466635,0.9663683335683878,1.4200659743144615,182.0,in-range error held fixed
+C1_cold,primary (shed windows excluded): L2 net minus LightGBM record error,all,-4.081912216229968,-7.166887976014194,-1.7631211307763026,182.0,share of bootstrap draws below 0 = 1.000
+C2_cold,primary (shed windows excluded): 5 models: mean within-op-year rho pseudo raw vs real raw,all,0.7999999999999999,0.7571428571428572,0.9,9.0,"event bootstrap, criterion fixed"
+C2_cold,primary (shed windows excluded): 5 models: mean within-op-year rho in-range vs real raw,all,0.7333333333333332,0.6857142857142857,0.825,9.0,event bootstrap
+C2_cold,primary (shed windows excluded): 5 models: difference pseudo minus in-range (event bootstrap),all,0.06666666666666676,0.0,0.13333333333333333,9.0,
+C2_cold,primary (shed windows excluded): 5 models: joint bootstrap pseudo,all,0.7999999999999999,0.5857142857142857,0.9,9.0,"events, pseudo days and in-range days resampled"
+C2_cold,primary (shed windows excluded): 5 models: joint bootstrap in-range,all,0.7333333333333332,0.31428571428571433,0.8333333333333334,9.0,
+C2_cold,primary (shed windows excluded): 5 models: joint bootstrap difference,all,0.06666666666666676,-0.1333333333333333,0.4666666666666666,9.0,
+C2_cold,primary (shed windows excluded): 5 models: op-years with within rho >= 0.7,all,6.0,,,9.0,
+C2_cold,primary (shed windows excluded): 5 models: pooled rho pairing 1,all,0.6844532279314888,,,,
+C3_cold,primary (shed windows excluded): 5 models: mean within-op-year rho pairing 2 (excess vs ratio),all,0.6666666666666666,0.5,0.7666666666666667,9.0,event bootstrap
+C3_cold,primary (shed windows excluded): 5 models: pairing 1 minus pairing 2,all,0.1333333333333333,0.02857142857142858,0.32499999999999996,9.0,same event draws
+C3_cold,primary (shed windows excluded): 5 models: pooled rho pairing 2,all,0.35704874835309613,,,,
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): mean within-op-year rho pseudo raw vs real raw,all,0.7555555555555555,0.6666666666666666,0.9,9.0,"event bootstrap, criterion fixed"
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): mean within-op-year rho in-range vs real raw,all,0.7111111111111111,0.6,0.8500000000000001,9.0,event bootstrap
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): difference pseudo minus in-range (event bootstrap),all,0.0444444444444444,-0.033333333333333326,0.15000000000000002,9.0,
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): joint bootstrap pseudo,all,0.7555555555555555,0.43333333333333335,0.8666666666666667,9.0,"events, pseudo days and in-range days resampled"
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): joint bootstrap in-range,all,0.7111111111111111,0.275,0.8500000000000001,9.0,
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): joint bootstrap difference,all,0.0444444444444444,-0.2333333333333333,0.43350000000000066,9.0,
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): op-years with within rho >= 0.7,all,6.0,,,9.0,
+C2_cold,primary (shed windows excluded): 4 models (LightGBM excluded): pooled rho pairing 1,all,0.6113256113256114,,,,
+C3_cold,primary (shed windows excluded): 4 models (LightGBM excluded): mean within-op-year rho pairing 2 (excess vs ratio),all,0.6222222222222222,0.5,0.75,9.0,event bootstrap
+C3_cold,primary (shed windows excluded): 4 models (LightGBM excluded): pairing 1 minus pairing 2,all,0.1333333333333333,0.0,0.35,9.0,same event draws
+C3_cold,primary (shed windows excluded): 4 models (LightGBM excluded): pooled rho pairing 2,all,0.18558558558558558,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,BPAT2022,34.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,BPAT2024,15.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,DUK2022,12.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,PACW2024,35.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,PGE2022,34.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,PGE2024,15.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,PNM2021,5.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,SCL2021,11.0,,,,
+C_cold_units,primary (shed windows excluded): cold-record hours in operator-year,SCL2024,9.0,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),BPAT2022,0.5,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),BPAT2024,0.6,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),DUK2022,1.0,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),PACW2024,0.6,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),PGE2022,0.9,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),PGE2024,0.9,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),PNM2021,0.9,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),SCL2021,0.8,,,,
+C2_cold_units,primary (shed windows excluded): within rho (5 models),SCL2024,1.0,,,,
+C1_cold,with shed windows: record hours / events / in-range hours,all,222.0,,,14.0,9 weather events; 1584 in-range cold hours; hours >2C past: 39
+C1_cold,with shed windows: cold-record error % (pooled hours),lgbm,11.783559888849567,8.47401036370009,18.122891691082398,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,lgbm,5.462310328786136,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,lgbm,2.1572483399104447,1.551360112046807,3.317807045047505,222.0,in-range error held fixed
+C1_cold,with shed windows: cold-record error % (pooled hours),lgbm_lin,12.729179721824643,6.7950792660193295,29.420962539666697,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,lgbm_lin,5.139086750973936,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,lgbm_lin,2.4769341983597117,1.3222347851457377,5.724939851247105,222.0,in-range error held fixed
+C1_cold,with shed windows: cold-record error % (pooled hours),cdd,12.217431899252931,8.27454687211649,21.217957513755643,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,cdd,5.822961320023074,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,cdd,2.098147528001185,1.4210204082351179,3.643843114807358,222.0,in-range error held fixed
+C1_cold,with shed windows: cold-record error % (pooled hours),mlp,10.671654053542476,4.660323935641309,26.426332106685898,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,mlp,4.955552553839309,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,mlp,2.1534740954920606,0.9404246822144443,5.332671144050753,222.0,in-range error held fixed
+C1_cold,with shed windows: cold-record error % (pooled hours),eng,10.683291079759448,4.238859621352147,30.068478674833383,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,eng,4.3977907253981385,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,eng,2.429240440674283,0.9638611489336835,6.837178154290467,222.0,in-range error held fixed
+C1_cold,with shed windows: cold-record error % (pooled hours),op,9.532714011572775,3.419515702450423,27.792252803350177,222.0,95% bootstrap over weather events
+C1_cold,with shed windows: in-range cold error %,op,3.7684992933493717,,,,hours with Rmin <= temp < Rmin+5
+C1_cold,with shed windows: ratio record/in-range,op,2.529578293512237,0.9073945452199412,7.37488603285605,222.0,in-range error held fixed
+C1_cold,with shed windows: L2 net minus LightGBM record error,all,-1.1119058353070912,-7.665669046650656,10.31591687788994,222.0,share of bootstrap draws below 0 = 0.639
+C2_cold,with shed windows: 5 models: mean within-op-year rho pseudo raw vs real raw,all,0.8099999999999998,0.7714285714285715,0.9,10.0,"event bootstrap, criterion fixed"
+C2_cold,with shed windows: 5 models: mean within-op-year rho in-range vs real raw,all,0.7199999999999999,0.65,0.78,10.0,event bootstrap
+C2_cold,with shed windows: 5 models: difference pseudo minus in-range (event bootstrap),all,0.08999999999999997,0.033333333333333326,0.17500000000000002,10.0,
+C2_cold,with shed windows: 5 models: joint bootstrap pseudo,all,0.8099999999999998,0.45,0.8999999999999999,10.0,"events, pseudo days and in-range days resampled"
+C2_cold,with shed windows: 5 models: joint bootstrap in-range,all,0.7199999999999999,0.28750000000000003,0.8333333333333334,10.0,
+C2_cold,with shed windows: 5 models: joint bootstrap difference,all,0.08999999999999997,-0.23333333333333325,0.4833333333333332,10.0,
+C2_cold,with shed windows: 5 models: op-years with within rho >= 0.7,all,7.0,,,10.0,
+C2_cold,with shed windows: 5 models: pooled rho pairing 1,all,0.765282112845138,,,,
+C3_cold,with shed windows: 5 models: mean within-op-year rho pairing 2 (excess vs ratio),all,0.5399999999999999,0.2,0.7285714285714286,10.0,event bootstrap
+C3_cold,with shed windows: 5 models: pairing 1 minus pairing 2,all,0.2699999999999999,0.07499999999999996,0.6000000000000001,10.0,same event draws
+C3_cold,with shed windows: 5 models: pooled rho pairing 2,all,0.2896998799519808,,,,
+C2_cold,with shed windows: 4 models (LightGBM excluded): mean within-op-year rho pseudo raw vs real raw,all,0.76,0.6666666666666666,0.9,10.0,"event bootstrap, criterion fixed"
+C2_cold,with shed windows: 4 models (LightGBM excluded): mean within-op-year rho in-range vs real raw,all,0.6799999999999999,0.55,0.775,10.0,event bootstrap
+C2_cold,with shed windows: 4 models (LightGBM excluded): difference pseudo minus in-range (event bootstrap),all,0.08000000000000007,1.3877787807814457e-17,0.25,10.0,
+C2_cold,with shed windows: 4 models (LightGBM excluded): joint bootstrap pseudo,all,0.76,0.39999999999999997,0.8500000000000001,10.0,"events, pseudo days and in-range days resampled"
+C2_cold,with shed windows: 4 models (LightGBM excluded): joint bootstrap in-range,all,0.6799999999999999,0.26666666666666666,0.8400000000000001,10.0,
+C2_cold,with shed windows: 4 models (LightGBM excluded): joint bootstrap difference,all,0.08000000000000007,-0.275,0.45,10.0,
+C2_cold,with shed windows: 4 models (LightGBM excluded): op-years with within rho >= 0.7,all,7.0,,,10.0,
+C2_cold,with shed windows: 4 models (LightGBM excluded): pooled rho pairing 1,all,0.7090056285178238,,,,
+C3_cold,with shed windows: 4 models (LightGBM excluded): mean within-op-year rho pairing 2 (excess vs ratio),all,0.5,0.20000000000000004,0.7142857142857144,10.0,event bootstrap
+C3_cold,with shed windows: 4 models (LightGBM excluded): pairing 1 minus pairing 2,all,0.26,0.04999999999999993,0.6,10.0,same event draws
+C3_cold,with shed windows: 4 models (LightGBM excluded): pooled rho pairing 2,all,0.1133208255159475,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,BPAT2022,34.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,BPAT2024,15.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,DUK2022,23.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,ERCO2021,29.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,PACW2024,35.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,PGE2022,34.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,PGE2024,15.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,PNM2021,5.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,SCL2021,11.0,,,,
+C_cold_units,with shed windows: cold-record hours in operator-year,SCL2024,9.0,,,,
+C2_cold_units,with shed windows: within rho (5 models),BPAT2022,0.5,,,,
+C2_cold_units,with shed windows: within rho (5 models),BPAT2024,0.6,,,,
+C2_cold_units,with shed windows: within rho (5 models),DUK2022,1.0,,,,
+C2_cold_units,with shed windows: within rho (5 models),ERCO2021,0.9,,,,
+C2_cold_units,with shed windows: within rho (5 models),PACW2024,0.6,,,,
+C2_cold_units,with shed windows: within rho (5 models),PGE2022,0.9,,,,
+C2_cold_units,with shed windows: within rho (5 models),PGE2024,0.9,,,,
+C2_cold_units,with shed windows: within rho (5 models),PNM2021,0.9,,,,
+C2_cold_units,with shed windows: within rho (5 models),SCL2021,0.8,,,,
+C2_cold_units,with shed windows: within rho (5 models),SCL2024,1.0,,,,
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",lgbm,8.787092572417425,6.509790188041157,9.911733216873703,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,lgbm,4.118763181799868,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,lgbm,2.1334299119808904,1.5805206322147485,2.406482912315039,175.0,in-range error held fixed
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",lgbm_lin,5.601400621581308,2.7202785865437713,7.110588952773313,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,lgbm_lin,3.7628621098736468,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,lgbm_lin,1.4886010855628717,0.7229280550583651,1.889675663138259,175.0,in-range error held fixed
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",cdd,7.062596990431154,4.6841831958101094,8.256910781202436,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,cdd,5.205893907859373,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,cdd,1.356654037795258,0.8997846054331545,1.5860697369834835,175.0,in-range error held fixed
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",mlp,3.386417522419488,2.147601386213408,4.009995528780995,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,mlp,3.9107762309815217,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,mlp,0.8659195316755746,0.5491496468654781,1.0253707427731222,175.0,in-range error held fixed
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",eng,3.0189145126303916,1.7562819364196531,3.646282101920829,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,eng,3.505108589686764,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,eng,0.8612898674560546,0.5010634881861404,1.040276501746464,175.0,in-range error held fixed
+T_notrend,"real-record error % (175 hours, pooled; trend input removed)",op,4.950522282692556,1.4422286688824433,6.4580094238232855,175.0,95% bootstrap over weather events
+T_notrend,in-range hot-hour error %,op,3.2286705814681045,,,2838.0,2838 in-range hot hours
+T_notrend,ratio real-record / in-range,op,1.5333005203774956,0.44669427632553627,2.0002069771041096,175.0,in-range error held fixed
+T_notrend,L2 net minus LightGBM real-record error,all,-5.400675049997937,-5.937585577083387,-4.126543395912669,175.0,event bootstrap
+T_notrend,engression minus L2 net real-record error,all,-0.36750300978909634,-0.6638469073618266,0.02632956724235374,175.0,event bootstrap; no registered rule
+T_notrend,T rule met (L2 net < LightGBM and LightGBM ratio > 1.5),all,1.0,,,,
+T_notrend,op-years with in-range hot-hour error below 6%,mlp,12.0,,,13.0,
+T_notrend,op-years with in-range hot-hour error below 6%,eng,13.0,,,13.0,
+T_notrend,op-years with in-range hot-hour error below 6%,lgbm,12.0,,,13.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",lgbm,10.588260020546599,,,175.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",lgbm_lin,5.2282482786806455,,,175.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",cdd,6.991171181874391,,,175.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",mlp,3.8902539515785586,,,175.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",eng,4.537314846034088,,,175.0,
+T_notrend,"with trend (main analysis, recomputed from cached fits): real-record error %",op,4.950522282692556,,,175.0,
+S_seeds,"H1 excess over control, 3-seed average (pooled hours >=2C past cut-off), k=2..5",all,,,,2162.0,see per-model rows
+S_seeds,"H1 pseudo-record excess (cut minus control error, points), 3-seed average",lgbm,7.532039611856442,,,2162.0,"hours at least 2C past cut-off, k=2..5; tree and cooling-degree values unchanged"
+S_seeds,"H1 pseudo-record excess (cut minus control error, points), 3-seed average",lgbm_lin,1.0564783656692964,,,2162.0,"hours at least 2C past cut-off, k=2..5; tree and cooling-degree values unchanged"
+S_seeds,"H1 pseudo-record excess (cut minus control error, points), 3-seed average",cdd,2.9041370583837147,,,2162.0,"hours at least 2C past cut-off, k=2..5; tree and cooling-degree values unchanged"
+S_seeds,"H1 pseudo-record excess (cut minus control error, points), 3-seed average",mlp,0.35758382959809576,,,2162.0,"hours at least 2C past cut-off, k=2..5; tree and cooling-degree values unchanged"
+S_seeds,"H1 pseudo-record excess (cut minus control error, points), 3-seed average",eng,-0.15888327537503824,,,2162.0,"hours at least 2C past cut-off, k=2..5; tree and cooling-degree values unchanged"
+S_seeds,"pseudo-record raw error %, 3-seed average",lgbm,12.924700000420295,,,2162.0,
+S_seeds,"pseudo-record raw error %, 3-seed average",lgbm_lin,5.793676251190771,,,2162.0,
+S_seeds,"pseudo-record raw error %, 3-seed average",cdd,7.495635781124147,,,2162.0,
+S_seeds,"pseudo-record raw error %, 3-seed average",mlp,4.148853487819801,,,2162.0,
+S_seeds,"pseudo-record raw error %, 3-seed average",eng,4.155426905017945,,,2162.0,
+S_seeds,"pseudo-record raw error %, seed 0 only",lgbm,12.924700000420295,,,2162.0,
+S_seeds,"pseudo-record raw error %, seed 0 only",lgbm_lin,5.793676251190771,,,2162.0,
+S_seeds,"pseudo-record raw error %, seed 0 only",cdd,7.495635781124147,,,2162.0,
+S_seeds,"pseudo-record raw error %, seed 0 only",mlp,3.9403447800654767,,,2162.0,
+S_seeds,"pseudo-record raw error %, seed 0 only",eng,4.11624079983336,,,2162.0,
+S_seeds,"pairing 1 mean within-op-year rho, 3-seed average",all,0.5999999999999999,0.4444444444444444,0.725,13.0,"event bootstrap, criterion fixed; value is 0.5999999999999999 (7.8/13) in floating point"
+S_seeds,in-range baseline mean within-op-year rho,all,0.41538461538461535,0.3111111111111111,0.6125446428571426,13.0,unchanged from Section 5.5
+S_seeds,difference pseudo minus in-range (event bootstrap),all,0.18461538461538451,2.4671622769447922e-17,0.24545454545454543,13.0,
+S_seeds,joint bootstrap pseudo (3-seed average),all,0.5999999999999999,0.4000000000000001,0.7,13.0,"events, pseudo days, in-range days; 2000 draws"
+S_seeds,joint bootstrap in-range,all,0.41538461538461535,0.22999999999999998,0.6222222222222222,13.0,
+S_seeds,joint bootstrap difference pseudo minus in-range,all,0.18461538461538451,-0.04999999999999999,0.3126041666666661,13.0,S rule needs lower bound above 0
+S_seeds,"pairing 2 mean within-op-year rho (excess vs ratio), 3-seed average",all,0.3615384615384615,0.27142857142857146,0.5363920454545453,13.0,event bootstrap
+S_seeds,"op-years with within rho >= 0.7, 3-seed average",all,8.0,,,13.0,
+S_seeds,"pooled rho pairing 1, 3-seed average",all,0.5226835664335664,,,65.0,
+S_seeds,"pooled rho pairing 2, 3-seed average",all,0.13933566433566433,,,65.0,
+S_seeds,"4 models (LightGBM excluded): pseudo mean within rho, 3-seed average",all,0.29230769230769227,0.0,0.49090909090909085,13.0,interval is joint bootstrap
+S_seeds,4 models (LightGBM excluded): in-range mean within rho,all,0.4461538461538461,0.20000000000000004,0.7250568181818179,13.0,interval is joint bootstrap
+S_seeds,4 models: joint bootstrap difference pseudo minus in-range,all,-0.15384615384615385,-0.475,0.08,13.0,
+S_seeds,"single-seed run, seed 0: pairing 1 mean within rho",all,0.7076923076923075,,,13.0,pairing 2 0.400; op-years >=0.7: 9
+S_seeds,"single-seed run, seed 1: pairing 1 mean within rho",all,0.5769230769230768,,,13.0,pairing 2 0.292; op-years >=0.7: 6
+S_seeds,"single-seed run, seed 2: pairing 1 mean within rho",all,0.5923076923076922,,,13.0,pairing 2 0.285; op-years >=0.7: 9
+S_seeds,"model selection by pseudo raw error, 3-seed average: mean real-record error %",all,3.602723148794825,,,13.0,regret 1.36; hits 6
+S_seeds,S rule: mean within rho >= 0.6,all,1.0,,,,met only to rounding
+S_seeds,S rule: joint difference excludes 0,all,0.0,,,,lower bound -0.050
+S_seeds,S rule met (both conditions),all,0.0,,,,
