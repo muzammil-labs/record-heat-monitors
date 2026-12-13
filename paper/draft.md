@@ -147,7 +147,7 @@ Excess error at 2–5 °C past the cut-off (2,162 hours, 287 operator-days). Neu
 Three results stand out:
 
 - **The coarse ranking transfers.** LightGBM's error at real records is 2.07 times its in-range level. The L2 net's is 1.03 times.
-- **The L2 net is the most accurate model in the heat dome whichever operator is left out.** Its dome error across the four leave-one-operator-out estimates ranges from 3.97% to 4.65%. The next best model never falls below 4.42%.
+- **The L2 net is the most accurate model in the heat dome whichever operator is left out.** In each of the four leave-one-operator-out estimates, its dome error (3.97% to 4.65%) is below every other model's in the same estimate, by 0.46 to 1.48 points over the next best.
 - **The linear-leaf trees' advantage is only relative.** Their dome error ratio (1.08) is as low as the L2 net's (1.10), but only because their in-range error starts higher. In absolute terms they sit behind both neural nets.
 
 ### 5.3 Engression at real records
