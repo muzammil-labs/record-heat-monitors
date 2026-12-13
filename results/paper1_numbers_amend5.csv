@@ -1,0 +1,66 @@
+section,item,model,value,lo,hi,n_units,note
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): Uri window rows / replaced / left excluded",all,96.0,,,95.0,"1 row(s) outside ERCOT file stay excluded; hour-ending Central, UTC=local+6h"
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): scale ratio (rule 3 not applicable; estimate used unscaled)",all,,,,,file has no actual-load column
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): exploratory median estimate / (EIA demand + hourly mean LOAD SHED MW)",all,1.1192213964883626,,,95.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): ERCO 2021 record hours / >2C past / events",all,28.0,,,20.0,"1 events in ERCO 2021; sample total 210 record hours, 9 events, 1574 in-range hours, 29 hours >2C"
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",lgbm,10.841262090933894,8.33052640697943,16.03071412776556,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",lgbm,5.14985438075414,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",lgbm,1.7524667075161964,1.5601421704147622,2.018242313104072,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",lgbm_lin,6.785742351862071,4.970947481923322,8.137586499349165,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",lgbm_lin,4.489622964806261,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",lgbm_lin,1.41811390692049,0.9232358388362524,1.619576220765798,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",cdd,9.456074474058113,8.246013462583951,11.537480122942759,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",cdd,5.436939837693855,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",cdd,1.600246333214895,1.3456627682613191,1.844767498932548,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",mlp,5.639944231838153,4.406944342084022,6.7791521826780645,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",mlp,4.41063287459027,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",mlp,1.1513423797528568,0.8978651776388297,1.3773255212753495,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",eng,4.618750299142719,3.905307038202622,5.059436580524204,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",eng,3.781456131123868,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",eng,1.1279545866588478,0.9535547417458385,1.2451109985288704,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): cold-record error % (pooled hours)",op,3.7204947843930847,3.1394305526334163,4.369086131745207,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): in-range cold error %",op,3.231525288524655,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): per-hour ratio",op,1.2370136075284026,0.7047688197094817,1.4857874685036345,210.0,95% bootstrap over weather events
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): L2 net minus LightGBM record error",all,-5.201317859095741,-10.025132848132891,-2.217839217189976,210.0,share below 0 = 1.000
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: mean within-op-year rho pseudo raw vs real raw",all,0.8099999999999998,0.7714285714285715,0.9,10.0,event bootstrap
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: mean within-op-year rho in-range vs real raw",all,0.7499999999999998,0.7000000000000001,0.8400000000000001,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: difference (event bootstrap)",all,0.06000000000000005,0.0,0.13333333333333333,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: joint bootstrap pseudo",all,0.8099999999999998,0.6,0.8999999999999999,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: joint bootstrap in-range",all,0.7499999999999998,0.3142857142857142,0.8333333333333334,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: joint bootstrap difference",all,0.06000000000000005,-0.125,0.47500000000000003,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: op-years with within rho >= 0.7",all,7.0,,,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: pooled rho pairing 1",all,0.7127490996398559,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: mean within-op-year rho pairing 2",all,0.6799999999999999,0.55,0.7714285714285715,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: pairing 1 minus pairing 2",all,0.1299999999999999,0.02857142857142847,0.30000000000000004,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 5 models: pooled rho pairing 2",all,0.389483793517407,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): mean within-op-year rho pseudo raw vs real raw",all,0.76,0.6666666666666666,0.9,10.0,event bootstrap
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): mean within-op-year rho in-range vs real raw",all,0.72,0.6333333333333333,0.85,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): difference (event bootstrap)",all,0.040000000000000036,-0.033333333333333326,0.15000000000000002,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): joint bootstrap pseudo",all,0.76,0.45000000000000007,0.85,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): joint bootstrap in-range",all,0.72,0.26666666666666666,0.8500000000000001,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): joint bootstrap difference",all,0.040000000000000036,-0.22500000000000003,0.44458333333333383,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): op-years with within rho >= 0.7",all,7.0,,,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): pooled rho pairing 1",all,0.625891181988743,,,,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): mean within-op-year rho pairing 2",all,0.64,0.5,0.76,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): pairing 1 minus pairing 2",all,0.12,-0.03333333333333344,0.28000000000000014,10.0,
+U_uri,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): 4 models (LightGBM excluded): pooled rho pairing 2",all,0.24258911819887435,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",BPAT2022,34.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",BPAT2024,15.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",DUK2022,12.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",ERCO2021,28.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",PACW2024,35.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",PGE2022,34.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",PGE2024,15.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",PNM2021,5.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",SCL2021,11.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): record hours in operator-year",SCL2024,9.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",BPAT2022,0.5,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",BPAT2024,0.6,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",DUK2022,1.0,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",ERCO2021,0.9,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",PACW2024,0.6,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",PGE2022,0.9,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",PGE2024,0.9,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",PNM2021,0.9,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",SCL2021,0.8,,,,
+U_uri_units,"Uri sensitivity (ERCOT estimate, ERCO 2021 included): within rho (5 models)",SCL2024,1.0,,,,
