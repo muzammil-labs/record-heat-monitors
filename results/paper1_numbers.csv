@@ -1,0 +1,63 @@
+section,item,model,value,lo,hi,n_hours,n_clusters
+pseudo_excess_by_bin,0-1 C,lgbm,2.553,,,2775.0,527.0
+pseudo_excess_by_bin,0-1 C,lgbm_lin,0.432,,,2775.0,527.0
+pseudo_excess_by_bin,0-1 C,cdd,1.438,,,2775.0,527.0
+pseudo_excess_by_bin,0-1 C,mlp,-0.004,,,2775.0,527.0
+pseudo_excess_by_bin,0-1 C,eng,-0.202,,,2775.0,527.0
+pseudo_excess_by_bin,1-2 C,lgbm,4.468,,,2102.0,429.0
+pseudo_excess_by_bin,1-2 C,lgbm_lin,0.681,,,2102.0,429.0
+pseudo_excess_by_bin,1-2 C,cdd,1.964,,,2102.0,429.0
+pseudo_excess_by_bin,1-2 C,mlp,0.115,,,2102.0,429.0
+pseudo_excess_by_bin,1-2 C,eng,-0.195,,,2102.0,429.0
+pseudo_excess_by_bin,2-3 C,lgbm,6.687,,,1261.0,287.0
+pseudo_excess_by_bin,2-3 C,lgbm_lin,0.937,,,1261.0,287.0
+pseudo_excess_by_bin,2-3 C,cdd,2.592,,,1261.0,287.0
+pseudo_excess_by_bin,2-3 C,mlp,-0.007,,,1261.0,287.0
+pseudo_excess_by_bin,2-3 C,eng,-0.453,,,1261.0,287.0
+pseudo_excess_by_bin,3-4 C,lgbm,8.457,,,649.0,182.0
+pseudo_excess_by_bin,3-4 C,lgbm_lin,1.259,,,649.0,182.0
+pseudo_excess_by_bin,3-4 C,cdd,3.17,,,649.0,182.0
+pseudo_excess_by_bin,3-4 C,mlp,-0.046,,,649.0,182.0
+pseudo_excess_by_bin,3-4 C,eng,-0.588,,,649.0,182.0
+pseudo_excess_by_bin,4-5 C,lgbm,9.381,,,252.0,95.0
+pseudo_excess_by_bin,4-5 C,lgbm_lin,1.131,,,252.0,95.0
+pseudo_excess_by_bin,4-5 C,cdd,3.782,,,252.0,95.0
+pseudo_excess_by_bin,4-5 C,mlp,-0.431,,,252.0,95.0
+pseudo_excess_by_bin,4-5 C,eng,-0.264,,,252.0,95.0
+inrange_hot_baseline,mean error % (all op-years pooled hours),lgbm,4.499,,,2838.0,
+inrange_hot_baseline,mean error % (all op-years pooled hours),lgbm_lin,4.27,,,2838.0,
+inrange_hot_baseline,mean error % (all op-years pooled hours),cdd,4.3,,,2838.0,
+inrange_hot_baseline,mean error % (all op-years pooled hours),mlp,3.93,,,2838.0,
+inrange_hot_baseline,mean error % (all op-years pooled hours),eng,3.0,,,2838.0,
+inrange_hot_baseline,mean error % (all op-years pooled hours),operator,3.229,,,2838.0,
+dome_ratio,"error / own in-range baseline, heat dome hours",lgbm,2.194,,,85.0,1.0
+dome_abs_error,"mean error %, heat dome hours",lgbm,12.97,,,85.0,
+nondome_ratio,"error / own in-range baseline, non-dome record hours",lgbm,1.954,,,90.0,13.0
+abs_error_beyond_3C,"mean error %, record hours >=3 C past max",lgbm,13.851,,,50.0,1.0
+dome_ratio,"error / own in-range baseline, heat dome hours",lgbm_lin,1.076,,,85.0,1.0
+dome_abs_error,"mean error %, heat dome hours",lgbm_lin,6.138,,,85.0,
+nondome_ratio,"error / own in-range baseline, non-dome record hours",lgbm_lin,0.94,,,90.0,13.0
+abs_error_beyond_3C,"mean error %, record hours >=3 C past max",lgbm_lin,5.269,,,50.0,1.0
+dome_ratio,"error / own in-range baseline, heat dome hours",cdd,1.34,,,85.0,1.0
+dome_abs_error,"mean error %, heat dome hours",cdd,9.913,,,85.0,
+nondome_ratio,"error / own in-range baseline, non-dome record hours",cdd,0.975,,,90.0,13.0
+abs_error_beyond_3C,"mean error %, record hours >=3 C past max",cdd,8.349,,,50.0,1.0
+dome_ratio,"error / own in-range baseline, heat dome hours",mlp,1.332,,,85.0,1.0
+dome_abs_error,"mean error %, heat dome hours",mlp,4.929,,,85.0,
+nondome_ratio,"error / own in-range baseline, non-dome record hours",mlp,1.0,,,90.0,13.0
+abs_error_beyond_3C,"mean error %, record hours >=3 C past max",mlp,5.721,,,50.0,1.0
+dome_ratio,"error / own in-range baseline, heat dome hours",eng,2.191,,,85.0,1.0
+dome_abs_error,"mean error %, heat dome hours",eng,7.152,,,85.0,
+nondome_ratio,"error / own in-range baseline, non-dome record hours",eng,0.916,,,90.0,13.0
+abs_error_beyond_3C,"mean error %, record hours >=3 C past max",eng,7.806,,,50.0,1.0
+dome_abs_error,"mean error %, heat dome hours",operator,6.912,,,85.0,
+eng_ratio_by_bin,0-1 C,eng,0.991,,,69.0,14.0
+eng_ratio_by_bin,1-2 C,eng,0.989,,,38.0,8.0
+eng_ratio_by_bin,2-3 C,eng,1.293,,,18.0,2.0
+eng_ratio_by_bin,3-6 C,eng,1.765,,,19.0,1.0
+eng_ratio_by_bin,6+ C,eng,3.417,,,31.0,1.0
+counts,record hours,all,175.0,,,,
+counts,weather events,all,14.0,,,,
+counts,heat dome hours,all,85.0,,,,
+counts,max delta outside dome C,all,2.2,,,,
+counts,max delta in dome C,all,8.9,,,,
