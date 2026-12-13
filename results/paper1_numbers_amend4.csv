@@ -205,15 +205,15 @@ X_ratio,main 3-year fits: pooled ratio (pooled record error / pooled in-range er
 X_ratio,main 3-year fits: pooled ratio (pooled record error / pooled in-range error),op,1.5333005203774956,,,175.0,
 X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),lgbm,2.180871186958995,,,175.0,
 X_ratio,cold primary: per-hour ratio (Section 5.2 definition),lgbm,1.772095204709283,,,182.0,
-X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),lgbm,2.0703191295987198,,,175.0,
-X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),lgbm_lin,1.3659981957554135,,,175.0,
+X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),lgbm,2.07031912959872,,,175.0,
+X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),lgbm_lin,1.3659981957554137,,,175.0,
 X_ratio,cold primary: per-hour ratio (Section 5.2 definition),lgbm_lin,1.5631964371288218,,,182.0,
-X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),lgbm_lin,1.0059041271563323,,,175.0,
+X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),lgbm_lin,1.0059041271563325,,,175.0,
 X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),cdd,1.2054143167884892,,,175.0,
-X_ratio,cold primary: per-hour ratio (Section 5.2 definition),cdd,1.6217684645290797,,,182.0,
+X_ratio,cold primary: per-hour ratio (Section 5.2 definition),cdd,1.6217684645290795,,,182.0,
 X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),cdd,1.152241568497061,,,175.0,
-X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),mlp,0.9269314254239431,,,175.0,
-X_ratio,cold primary: per-hour ratio (Section 5.2 definition),mlp,1.1962068139023205,,,182.0,
+X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),mlp,0.9269314254239432,,,175.0,
+X_ratio,cold primary: per-hour ratio (Section 5.2 definition),mlp,1.1962068139023203,,,182.0,
 X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),mlp,1.027127780514316,,,175.0,
 X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),eng,0.95509398819216,,,175.0,
 X_ratio,cold primary: per-hour ratio (Section 5.2 definition),eng,1.1657262742695769,,,182.0,
@@ -221,3 +221,21 @@ X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),eng,1.3574171190
 X_ratio,trend-free 3-year fits: per-hour ratio (Section 5.2 definition),op,1.2678899233370042,,,175.0,
 X_ratio,cold primary: per-hour ratio (Section 5.2 definition),op,1.3445973894709922,,,182.0,
 X_ratio,main 3-year fits: per-hour ratio (check of Section 5.2),op,1.2678899233370042,,,175.0,
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm,1.772095204709283,1.5377393090225007,2.1341191063041207,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm_lin,1.5631964371288218,1.4741913171163037,1.6788580018878936,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",cdd,1.6217684645290797,1.304868943428801,1.8875697638343283,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",mlp,1.1962068139023205,0.9271708176243311,1.4330486089935126,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",eng,1.1657262742695769,1.0050824065124664,1.3061398215109166,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold primary: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",op,1.3445973894709922,0.881368414392085,1.5285598908324711,182.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm,1.7351708961787824,1.3423837588047987,2.1669199699070862,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm_lin,1.5910659370003826,1.5238946175847765,1.697240144941384,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",cdd,1.6321607744281605,1.363721838311541,1.8831300241345645,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",mlp,1.29268754669196,1.0288625572130963,1.5750797078663876,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",eng,1.283865052850877,1.0988485741639191,1.6057055867558123,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"cold with shed windows: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",op,1.4418095468415157,1.2089669190098185,1.6512843454377077,222.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm,2.180871186958995,1.5894081689719928,2.440511399365804,175.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",lgbm_lin,1.3659981957554135,0.7423228040706079,1.7003139744970572,175.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",cdd,1.2054143167884892,0.9127870162517115,1.3278151592523382,175.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",mlp,0.9269314254239431,0.5658969861270005,1.1260260738392562,175.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",eng,0.95509398819216,0.5395141640687833,1.1677402278692848,175.0,95% bootstrap over weather events
+Z_ratio_perhour,"trend-free 3-year heat: per-hour ratio (record error / own op-year in-range error, averaged over record hours)",op,1.2678899233370042,0.6047211157948,1.587999598678186,175.0,95% bootstrap over weather events

@@ -17,7 +17,7 @@
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \title{Do artificial extrapolation tests predict performance at record heat and cold? A pre-registered check on 12 US grid operators}
 \author{[Author name]\\Lords Institute of Engineering and Technology, Hyderabad}
-\date{Draft v3.8, 14 December 2026. Not peer reviewed.}
+\date{Draft v3.9, 14 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,7 @@ Electricity demand forecasts matter most on days hotter or colder than any in th
 
 We use hourly EIA-930 demand for 12 US grid operators (2018--2024), NOAA station temperature and each operator\textquotesingle s own day-ahead forecast. With a three-year training window there are 175 record-heat hours from 14 weather events and, after two pre-specified load-shedding windows are excluded, 182 record-cold hours from 8 events. We compare LightGBM, LightGBM with linear leaves, a cooling-degree regression, a neural net trained with squared error (the L2 net) and engression, whose extrapolation range is proven for a univariate pre-additive noise model.
 
-The artificial check reliably flags the model class that fails. At record heat LightGBM\textquotesingle s error is more than twice its in-range level (10.6\% against 4.5\%), while the L2 net\textquotesingle s is unchanged (3.9\% against 3.9\%). At record cold LightGBM\textquotesingle s pooled ratio is 1.90 and the L2 net\textquotesingle s 1.25. The pattern holds with a two-year window, without the time-trend input, and for LightGBM\textquotesingle s ratio with a one-year window.
+The artificial check reliably flags the model class that fails. At record heat LightGBM\textquotesingle s error is more than twice its in-range level (10.6\% against 4.5\%), while the L2 net\textquotesingle s is unchanged (3.9\% against 3.9\%). At record cold LightGBM\textquotesingle s error is 1.77 times its in-range level and the L2 net\textquotesingle s 1.20 times. The pattern holds with a two-year window, without the time-trend input, and for LightGBM\textquotesingle s ratio with a one-year window.
 
 Beyond that, the check adds little we could detect. Averaged over three seeds, its ranking of the five models agrees with the real-record ranking at a mean within-operator-year Spearman correlation of 0.60, against 0.42 for ranking by ordinary in-range error; the joint-bootstrap interval for the difference includes zero. Among the four non-tree models it agrees at 0.29, against 0.45 for in-range error, and choosing a model by it gave a higher real-record error than always using the L2 net. Cold records show the same pattern (0.80 against 0.73). Scoring extrapolation as excess error over a size-matched control, the usual way to isolate it, lowers agreement further at both heat and cold.
 
@@ -138,7 +138,7 @@ The control removes the effect of having less data. It is drawn only from traini
 
 \textbf{Real records.} Full-data models are scored on the record hours. In-range hours are those within 5 °C of the record on the inside (hot hours within 5 °C below R; for cold, within 5 °C above the record minimum).
 
-\textbf{Ratios.} Two definitions appear. Section 5.2 and Table 3 average, over record hours, each hour\textquotesingle s error divided by the same model\textquotesingle s mean in-range error in that operator-year. Table 5 and the trend-free paragraph in Section 5.4 divide pooled record error by pooled in-range error. For the main three-year fits, LightGBM\textquotesingle s ratio is 2.07 per hour and 2.35 pooled, and the L2 net\textquotesingle s 1.03 and 1.01. Every registered rule that uses a ratio passes or fails the same way under both definitions.
+\textbf{Ratios.} A ratio is the mean, over record hours, of each hour\textquotesingle s error divided by the same model\textquotesingle s mean in-range error in that operator-year. Dividing pooled record error by pooled in-range error instead gives, for the main three-year fits, 2.35 for LightGBM and 1.01 for the L2 net (against 2.07 and 1.03); every registered rule that uses a ratio has the same outcome under both definitions.
 
 \textbf{Uncertainty.}
 
@@ -289,7 +289,7 @@ Three results stand out:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{The coarse ranking transfers.} LightGBM\textquotesingle s error at real records is 2.07 times its in-range level (per-hour ratio; 2.35 pooled). The L2 net\textquotesingle s is 1.03 times (1.01 pooled).
+  \textbf{The coarse ranking transfers.} LightGBM\textquotesingle s error at real records is 2.07 times its in-range level. The L2 net\textquotesingle s is 1.03 times.
 \item
   \textbf{The L2 net is the most accurate model in the heat dome whichever operator is left out.} Its dome error across the four leave-one-operator-out estimates ranges from 3.97\% to 4.65\%. The next best model never falls below 4.42\%.
 \item
@@ -384,7 +384,7 @@ Median trust range δ* (°C) & 6.05 & 6.00 \\
 
 The coarse ranking therefore survives at two years, and at one year for LightGBM\textquotesingle s ratio. As an exploratory comparison, the one-year L2 net without the trend input has a real-record error of 2.93\%, against LightGBM\textquotesingle s 9.01\%, so the coarse ranking also holds at one year once the trend problem is removed. The comparison between engression and the L2 net, and the match to the trust range, do not replicate in a way that supports either claim.
 
-\textbf{Three-year models without the trend input (Amendment 4, T).} To check that the main conclusions do not depend on the time-trend input, we refitted all five models for the 13 three-year operator-years without it (5 seeds for the neural models; the cooling-degree regression also lost its trend column). Pooled over the 175 real-record hours, LightGBM\textquotesingle s error is 8.79\% {[}6.51, 9.91{]}, the L2 net\textquotesingle s 3.39\% {[}2.15, 4.01{]} and engression\textquotesingle s 3.02\% {[}1.76, 3.65{]}. LightGBM\textquotesingle s pooled ratio to its in-range error is 2.13 {[}1.58, 2.41{]}. The registered rule (L2 net below LightGBM, LightGBM ratio above 1.5) is met, so the coarse ranking does not depend on the trend input. The L2 net is below LightGBM by 5.40 points {[}4.13, 5.94{]}. Engression\textquotesingle s error minus the L2 net\textquotesingle s is −0.37 points {[}−0.66, 0.03{]}, so the two cannot be separated; no registered rule covers this. With the trend input the order was the other way (4.54\% against 3.89\%), so the trend input also raised both neural nets\textquotesingle{} record error in the main three-year fits, engression\textquotesingle s more. Pooled ratios to in-range error are 0.87 for the L2 net and 0.86 for engression; per hour, LightGBM\textquotesingle s ratio is 2.18. The operator forecast does not change, and its pooled ratio is 1.53 (1.27 per hour). Source: \texttt{results/paper1\_numbers\_amend4.csv}.
+\textbf{Three-year models without the trend input (Amendment 4, T).} To check that the main conclusions do not depend on the time-trend input, we refitted all five models for the 13 three-year operator-years without it (5 seeds for the neural models; the cooling-degree regression also lost its trend column). Pooled over the 175 real-record hours, LightGBM\textquotesingle s error is 8.79\% {[}6.51, 9.91{]}, the L2 net\textquotesingle s 3.39\% {[}2.15, 4.01{]} and engression\textquotesingle s 3.02\% {[}1.76, 3.65{]}. LightGBM\textquotesingle s ratio to its in-range error is 2.18 {[}1.59, 2.44{]}. The registered rule (L2 net below LightGBM, LightGBM ratio above 1.5) is met, so the coarse ranking does not depend on the trend input. The L2 net is below LightGBM by 5.40 points {[}4.13, 5.94{]}. Engression\textquotesingle s error minus the L2 net\textquotesingle s is −0.37 points {[}−0.66, 0.03{]}, so the two cannot be separated; no registered rule covers this. With the trend input the order was the other way (4.54\% against 3.89\%), so the trend input also raised both neural nets\textquotesingle{} record error in the main three-year fits, engression\textquotesingle s more. The L2 net\textquotesingle s and engression\textquotesingle s ratios are 0.93 and 0.96; the operator forecast, which does not change, has 1.27. Source: \texttt{results/paper1\_numbers\_amend4.csv}.
 
 \hypertarget{does-the-artificial-test-predict-real-records}{%
 \subsection*{5.5 Does the artificial test predict real records?}\label{does-the-artificial-test-predict-real-records}}
@@ -431,7 +431,7 @@ With raw errors, the artificial test ranks the five models in the same order as 
 
 Amendment 4 repeats the analysis for cold extremes. A cold-record hour is a January, February or December hour colder than the coldest hour in the three training years; 14 operator-years have any. Measured demand during rotating outages understates true demand, so two windows were fixed in advance and are excluded from the primary analysis: ERCO 15--18 February 2021 and DUK 24 December 2022. This removes every record hour of Winter Storm Uri (ERCO 2021 has none left) and 11 of the 23 record hours of Winter Storm Elliott (DUK 2022, 12 left). The primary sample is 182 record hours from 8 weather events, of which 9 hours are more than 2 °C past the record, and 1,553 in-range cold hours (within 5 °C of the record). Source: \texttt{results/paper1\_numbers\_amend4.csv}.
 
-\textbf{Table 5. Mean absolute percentage error at cold-record hours, primary analysis.} Neural models use 3,000 steps and 5 seeds. Brackets give 95\% bootstrap intervals over weather events. "Ratio" is the cold-record error divided by the in-range cold error. The last column keeps the load-shedding windows.
+\textbf{Table 5. Mean absolute percentage error at cold-record hours, primary analysis.} Neural models use 3,000 steps and 5 seeds. Brackets give 95\% bootstrap intervals over weather events. "Ratio" is the mean, over cold-record hours, of each hour\textquotesingle s error divided by the operator-year\textquotesingle s in-range cold error. The last column keeps the load-shedding windows.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -455,15 +455,15 @@ Error with shed windows (\%)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-LightGBM & 9.59 {[}7.90, 13.03{]} & 5.05 & 1.90 {[}1.56, 2.58{]} & 11.78 {[}8.47, 18.12{]} \\
-LightGBM linear leaves & 7.32 {[}6.38, 8.73{]} & 4.50 & 1.63 {[}1.42, 1.94{]} & 12.73 {[}6.80, 29.42{]} \\
-Cooling-degree regression & 9.01 {[}7.75, 10.86{]} & 5.38 & 1.67 {[}1.44, 2.02{]} & 12.22 {[}8.27, 21.22{]} \\
-L2 net & 5.51 {[}3.96, 6.83{]} & 4.41 & 1.25 {[}0.90, 1.55{]} & 10.67 {[}4.66, 26.43{]} \\
-Engression & 4.67 {[}3.68, 5.18{]} & 3.80 & 1.23 {[}0.97, 1.36{]} & 10.68 {[}4.24, 30.07{]} \\
-Operator forecast & 3.75 {[}3.09, 4.54{]} & 3.19 & 1.17 {[}0.97, 1.42{]} & 9.53 {[}3.42, 27.79{]} \\
+LightGBM & 9.59 {[}7.90, 13.03{]} & 5.05 & 1.77 {[}1.54, 2.13{]} & 11.78 {[}8.47, 18.12{]} \\
+LightGBM linear leaves & 7.32 {[}6.38, 8.73{]} & 4.50 & 1.56 {[}1.47, 1.68{]} & 12.73 {[}6.80, 29.42{]} \\
+Cooling-degree regression & 9.01 {[}7.75, 10.86{]} & 5.38 & 1.62 {[}1.30, 1.89{]} & 12.22 {[}8.27, 21.22{]} \\
+L2 net & 5.51 {[}3.96, 6.83{]} & 4.41 & 1.20 {[}0.93, 1.43{]} & 10.67 {[}4.66, 26.43{]} \\
+Engression & 4.67 {[}3.68, 5.18{]} & 3.80 & 1.17 {[}1.01, 1.31{]} & 10.68 {[}4.24, 30.07{]} \\
+Operator forecast & 3.75 {[}3.09, 4.54{]} & 3.19 & 1.34 {[}0.88, 1.53{]} & 9.53 {[}3.42, 27.79{]} \\
 \end{longtable}
 
-\textbf{C1 (coarse ranking): supported.} The L2 net\textquotesingle s cold-record error is 4.08 points below LightGBM\textquotesingle s {[}1.76, 7.17{]}, and LightGBM\textquotesingle s ratio is 1.90 {[}1.56, 2.58{]}. As in the heat results, trees lose most; the operator\textquotesingle s own forecast is more accurate than every fitted model here (3.75\%). With the shed windows kept, every error rises and the intervals become too wide to separate the models: the L2 net\textquotesingle s error minus LightGBM\textquotesingle s is −1.11 points {[}−7.67, 10.32{]}, and LightGBM\textquotesingle s ratio is 2.16 {[}1.55, 3.32{]}. LightGBM\textquotesingle s per-hour ratio in the primary analysis is 1.77, also above the registered 1.5.
+\textbf{C1 (coarse ranking): supported.} The L2 net\textquotesingle s cold-record error is 4.08 points below LightGBM\textquotesingle s {[}1.76, 7.17{]}, and LightGBM\textquotesingle s ratio is 1.77 {[}1.54, 2.13{]}. As in the heat results, trees lose most; the operator\textquotesingle s own forecast is more accurate than every fitted model here (3.75\%). With the shed windows kept, every error rises and the intervals become too wide to separate the models: the L2 net\textquotesingle s error minus LightGBM\textquotesingle s is −1.11 points {[}−7.67, 10.32{]}, and LightGBM\textquotesingle s ratio is 1.74 {[}1.34, 2.17{]}.
 
 \textbf{C2 (transfer): met as written, with a thin margin.} Nine operator-years have at least 5 cold-record hours. The mean within-operator-year rho between pseudo-cold-record error and real cold-record error is 0.80 {[}0.76, 0.90{]}, and 6 of the 9 reach 0.7. The in-range baseline is 0.73 {[}0.69, 0.82{]}. The difference of 0.07 has an interval of {[}0.00, 0.13{]} with events resampled and {[}−0.13, 0.47{]} under the joint bootstrap. Without LightGBM the values are 0.76 and 0.71 (difference 0.04, joint {[}−0.23, 0.43{]}). Six of the nine operator-years come from two shared weather events (BPAT and PGE in December 2022; BPAT, PGE, PACW and SCL in January 2024), so there are fewer independent units than nine. Pseudo-cold-records use one neural seed, as registered; in the heat analysis the first seed was the most favourable of three, so these values may be optimistic.
 
