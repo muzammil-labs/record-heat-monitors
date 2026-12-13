@@ -1,6 +1,6 @@
 # Do artificial extrapolation tests predict performance at real record heat? Evidence from US grid operators
 
-[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
+[Author name], Lords Institute of Engineering and Technology, Hyderabad. Draft v3, 13 Dec 2026. Not peer reviewed. Every number below is taken from `results/paper1_numbers_v2.csv` (Section 5.4: `results/paper1_numbers_window.csv`) (tree and cooling-degree pseudo-record rows from `results/paper1_numbers.csv`).
 
 ## Abstract
 
@@ -12,7 +12,7 @@ The artificial test gets the coarse ranking right. At real records LightGBM's er
 
 Finer conclusions depend on the metric. Measured as excess over a size-matched control, engression appears to extrapolate better than the plain net on pseudo-records (−0.56 against +0.11 points). In raw error, it never beats the plain net on either test, and at real records beyond 3 °C it falls further behind (5.4% against 4.4% in the heat dome).
 
-Engression's theoretical trust range was fixed from training data before any test, with a median of 6.0 °C. The observed break in its real-record error falls at 5.75 °C. The bootstrap interval for the break spans 0–5.75 °C, and every hour beyond 2.2 °C past the record comes from one weather event, so this match is suggestive only.
+Engression's theoretical trust range was fixed from training data before any test, with a median of 6.0 °C. The observed break in its real-record error falls at 5.75 °C. The bootstrap interval for the break spans 0–5.75 °C, and every hour beyond 2.2 °C past the record comes from one weather event, so this match is suggestive only. With one- and two-year training windows the break did not meet the pre-set replication rule (5.4).
 
 The protocol and its amendment were committed publicly before the relevant models were fitted, and every hypothesis is reported.
 
@@ -169,13 +169,44 @@ The pre-registered δ* had a median of 5.97 °C, so the point estimate falls wit
 
 In the exploratory pilot (800 training steps, a deviation from the amendment's planned ~3,000) the same fit gave 4.25 °C. The amendment-faithful 3,000-step result is the one reported here.
 
+### 5.4 Robustness: shorter training windows
+
+With a three-year window, every hour beyond 2.2 °C past the record comes from the 2021 heat dome. Amendment 2 (written before any model was fitted under these windows) repeats the real-record analysis with one- and two-year training windows for all 12 operators, which adds record hours from other regions. Models, settings and seeds are unchanged. Weather events are clustered by region, with days at most two days apart forming one event, and intervals resample events. This section informs the analysis above; it does not replace it.
+
+**Table 3. Real-record error (%) with shorter training windows.** Neural models are averaged over 5 seeds. Brackets give 95% bootstrap intervals over weather events. "Ratio" is LightGBM's real-record error divided by its in-range hot-hour error. Source: `results/paper1_numbers_window.csv`.
+
+| | W = 1 year | W = 2 years |
+|---|---|---|
+| Operator-years with record hours | 24 | 16 |
+| Record hours (weather events) | 476 (30) | 213 (18) |
+| Hours more than 2 °C past the record (events) | 108 (8) | 76 (4) |
+| Largest excess outside the heat dome | 3.5 °C | 2.7 °C |
+| LightGBM | 9.01 [7.14, 11.11] | 10.66 [7.20, 12.68] |
+| LightGBM, linear leaves | 6.77 [3.59, 10.51] | 7.55 [3.65, 9.76] |
+| Cooling-degree regression | 6.46 [4.97, 8.08] | 6.79 [3.61, 8.89] |
+| L2 net | 14.24 [10.84, 18.07] | 4.82 [4.17, 5.67] |
+| Engression | 7.07 [6.04, 8.76] | 4.41 [3.12, 5.23] |
+| Operator's own forecast | 3.61 [2.09, 5.17] | 4.87 [1.63, 6.37] |
+| LightGBM ratio to in-range error | 2.01 | 1.91 |
+| L2 net minus engression, hours >2 °C past record | +7.28 to +10.32 | −1.02 |
+| Segmented break in engression's error ratio (°C) | 2.50 [0, 3.25] | 5.75 [0, 6.50] |
+| Median trust range δ* (°C) | 6.05 | 6.00 |
+
+**R1 (coarse ranking).** At two years, the L2 net beats LightGBM (4.82% against 10.66%) and LightGBM's ratio is 1.91, so R1 holds. At one year, LightGBM's ratio is 2.01 but the L2 net is worse than LightGBM (14.24% against 9.01%), so R1 fails as written. The L2 net's one-year error is high on every hot in-range hour too (14.2%), and its error ratio to in-range hours is 0.96, so the failure is a general fit problem at one year of training and not a record effect. We have not diagnosed its cause.
+
+**R2 (engression against the L2 net beyond 2 °C).** The L2 net's raw error minus engression's, pooled over hours more than 2 °C past the record, is +10.32 [3.58, 13.89] points at one year and +7.28 [2.64, 17.03] without the heat dome, so engression is ahead there, but this reflects the L2 net's general failure at one year. At two years it is −1.02 [−1.41, 1.98] with the heat dome and +0.64 [−2.48, 2.37] without it (10 hours, 3 events). The two-year interval spans zero both ways, so R2 is not settled.
+
+**R3 (trust range).** At one year the breakpoint is 2.50 °C, 3.55 °C below the median δ* of 6.05 °C and outside the registered ±1 °C. At two years it is 5.75 °C against 6.00 °C, inside ±1 °C, but its bootstrap interval includes 0. By the rule fixed in Amendment 2, R3 is not met at either window.
+
+The coarse ranking therefore survives at two years and for LightGBM's ratio at one year. The comparison between engression and the L2 net, and the match to the trust range, do not replicate in a way that supports either claim.
+
 ## 6. Discussion
 
 **What the artificial test is good for.** It separated model classes correctly. Trees that predict a constant beyond their range lose badly, while smooth models hold up. A utility can run it cheaply on its own history before the next record arrives.
 
 **Where it needs care.** Within a model class, conclusions depend on the metric. Excess error over a size-matched control, the natural way to isolate extrapolation, rewarded engression partly because its control model was worse, not because its extrapolation was better. In raw error the plain net matched or beat it. Real records widened that gap rather than reversing it. We suggest reporting both raw error and control-adjusted error whenever extrapolation methods are compared on artificial splits.
 
-**A theory-derived trust range.** Engression's trust range can be computed from training data alone. In the one event long enough to test it, the 2021 heat dome, the computed range sat close to where error actually turned up. If this holds on more events, operators would gain a data-driven "do not trust past here" limit before a record arrives. With one event, it is a lead, not a result.
+**A theory-derived trust range.** Engression's trust range can be computed from training data alone. In the one event long enough to test it, the 2021 heat dome, the computed range sat close to where error actually turned up. Shorter training windows did not replicate it (Section 5.4). If it holds on more events, operators would gain a data-driven "do not trust past here" limit before a record arrives. With one event, it is a lead, not a result.
 
 **For forecasting practice.** The common default, gradient-boosted trees, should not be trusted past the training maximum without a smooth fallback.
 
