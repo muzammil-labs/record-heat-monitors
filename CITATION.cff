@@ -8,6 +8,7 @@ authors:
     email: mohdmuzammil.dev@gmail.com
     affiliation: "Lords Institute of Engineering and Technology, Hyderabad"
 version: "3.10"
+doi: 10.5281/zenodo.25188116
 date-released: "2026-12-14"
 repository-code: "https://github.com/muzammil-labs/record-heat-monitors"
 license:
