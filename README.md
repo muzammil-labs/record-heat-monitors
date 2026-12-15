@@ -54,7 +54,7 @@ Both are public and free. The panel is rebuilt from these sources; no raw data i
 
 ## AI use
 
-The author used Claude (Anthropic) for literature search, code and drafting. The author designed the study, checked every number against the result files, and is responsible for the content.
+Claude was used for literature search and structuring.While I designed the study, checked every number against the result files, and am responsible for the content.
 
 ## Licence
 
