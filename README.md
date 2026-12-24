@@ -2,7 +2,7 @@
 
 Do tests that hold out the hottest part of the training data predict how a demand forecast behaves at a **real** record heat wave? This repository holds a pre-registered study on hourly data from 12 US grid operators (EIA-930, 2018–2024).
 
-**Paper:** [`paper/latex/paper.pdf`](paper/latex/paper.pdf) (source `paper/draft.md`; preprint, not peer reviewed). DOI: [10.5281/zenodo.25188116](https://doi.org/10.5281/zenodo.25188116) (v3.10). Cite via `CITATION.cff`.
+**Paper:** [`paper/latex/paper.pdf`](paper/latex/paper.pdf) (source `paper/draft.md`; preprint, not peer reviewed). DOI: [10.5281/zenodo.25188116](https://doi.org/10.5281/zenodo.25188116) (v3.10). The text here is version 3.11, which corrects the statement on AI use and one sentence of the discussion; no result changed. Cite via `CITATION.cff`.
 **Author:** Mohammed Muzammil, Lords Institute of Engineering and Technology, Hyderabad (mohdmuzammil.dev@gmail.com)
 
 ## Main findings (3-year training window)
@@ -54,7 +54,7 @@ Both are public and free. The panel is rebuilt from these sources; no raw data i
 
 ## AI use
 
-Claude was used for literature search and structuring.While I designed the study, checked every number against the result files, and am responsible for the content.
+Claude (Anthropic) searched the literature, proposed the designs, wrote the code, ran the analyses, made the figures and drafted the texts. The author led and managed the project: he chose the question, set the goals and priorities, approved each stage, decided what was made public and when, and is responsible for the content.
 
 ## Licence
 
