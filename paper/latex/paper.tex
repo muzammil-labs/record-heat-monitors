@@ -17,7 +17,7 @@
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \title{Do artificial extrapolation tests predict performance at record heat and cold? A pre-registered check on 12 US grid operators}
 \author{Mohammed Muzammil\\Lords Institute of Engineering and Technology, Hyderabad\\\texttt{mohdmuzammil.dev@gmail.com}}
-\date{Preprint, version 3.11, 24 December 2026. Not peer reviewed.}
+\date{Preprint, version 3.11, 28 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -562,7 +562,7 @@ Amendments 2--5 were written after the main results were seen; Amendment 5 also 
 \item
   The linear-leaf observation is exploratory.
 \item
-  The in-range baseline, joint bootstrap, permutation tests, LightGBM-excluded analysis, fixed-order baseline and model-selection comparison in Section 5.5 were added after two independent reviews and are exploratory. The LightGBM-excluded and with-shed-window versions of the cold results, the comparison of ratio definitions and the averaging comparison of engression and the L2 net are exploratory, as are the ratio of ERCOT\textquotesingle s estimate to EIA-930 demand plus reported load shed, the seed-noise ceiling in Section 5.5 and the minimum detectable difference.
+  The in-range baseline, joint bootstrap, permutation tests, LightGBM-excluded analysis, fixed-order baseline and model-selection comparison in Section 5.5 were added after two independent reviews by separate Claude instances and are exploratory. The LightGBM-excluded and with-shed-window versions of the cold results, the comparison of ratio definitions and the averaging comparison of engression and the L2 net are exploratory, as are the ratio of ERCOT\textquotesingle s estimate to EIA-930 demand plus reported load shed, the seed-noise ceiling in Section 5.5 and the minimum detectable difference.
 \end{itemize}
 
 \textbf{Limitations.}
@@ -592,7 +592,7 @@ Amendments 2--5 were written after the main results were seen; Amendment 5 also 
 \hypertarget{reproducibility-and-ai-use}{%
 \section*{8. Reproducibility and AI use}\label{reproducibility-and-ai-use}}
 
-The pre-registration, amendments, pilot reports, analysis scripts (\texttt{src/analysis/}), event list and result tables are at github.com/muzammil-labs/record-heat-monitors. Code not yet split into scripts (data panel, H2 fit, Section 5.5 extras and aggregation) is in the full analysis notebook, \texttt{src/analysis/analysis\_notebook.ipynb}. \textbf{Use of AI.} The author led and managed the project: he chose the question, set the goals and priorities, approved each stage, decided what was made public and when, and is responsible for the content. Technical work and drafting: Claude (Anthropic). Details are in the README of the repository.
+The pre-registration, amendments, pilot reports, analysis scripts (\texttt{src/analysis/}), event list and result tables are at github.com/muzammil-labs/record-heat-monitors. Code not yet split into scripts (data panel, H2 fit, Section 5.5 extras and aggregation) is in the full analysis notebook, \texttt{src/analysis/analysis\_notebook.ipynb}. \textbf{Use of AI.} I chose the question, set the goals and priorities, approved the design and each stage, decided what was made public and when, and I am responsible for the content. I used Claude (Anthropic) as an assistant for the literature search, the code, the analyses, the figures and the drafting. Details are in the README of the repository.
 
 \begin{thebibliography}{99}
 \bibitem{r0} Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. JASA 102, 359–378. doi:10.1198/016214506000001437

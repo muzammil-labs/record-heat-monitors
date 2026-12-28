@@ -1,5 +1,5 @@
 import os, sys, pickle, time, numpy as np, pandas as pd
-wd='/root/claude-science-work/claude-042486f3'; sys.path.insert(0,wd+'/.cache')
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work')); sys.path.insert(0,wd+'/.cache')
 import pilot2_lib as L
 DRY=os.environ.get('DRY')=='1'
 STEPS=30 if DRY else 3000

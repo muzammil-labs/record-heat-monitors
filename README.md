@@ -45,6 +45,8 @@ Deviations from these documents are listed in Section 7 of the paper.
   - `paper1_figure1.png`: Figure 1.
 - `paper/`: the draft (`draft.md`) and its LaTeX build (`latex/paper.pdf`).
 
+**Running the code.** The scripts in `src/analysis/` read and write a work folder set by the environment variable `RHM_WORKDIR` (default: `work/` in the repository). Its `.cache/` subfolder holds the data panel, which `src/analysis/analysis_notebook.ipynb` builds from the public sources below. The notebook is the original working log, so its cells keep the folder paths of the machine it was run on.
+
 ## Data
 
 - **Demand:** U.S. Energy Information Administration, Hourly Electric Grid Monitor (EIA-930), six-month balance files 2018–2024.
@@ -54,7 +56,7 @@ Both are public and free. The panel is rebuilt from these sources; no raw data i
 
 ## AI use
 
-Claude (Anthropic) searched the literature, proposed the designs, wrote the code, ran the analyses, made the figures and drafted the texts. The author led and managed the project: he chose the question, set the goals and priorities, approved each stage, decided what was made public and when, and is responsible for the content.
+I chose the question, set the goals and priorities, approved the design and each stage, decided what was made public and when, and I am responsible for the content. I used Claude (Anthropic) as an assistant for the literature search, the code, the analyses, the figures and the drafting. Two reviews of the analysis, after which the exploratory checks of Section 5.5 were added, were done by separate Claude instances.
 
 ## Licence
 

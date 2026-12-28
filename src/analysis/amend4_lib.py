@@ -1,7 +1,7 @@
 
 import os,glob,pickle,numpy as np,pandas as pd
 from scipy.stats import spearmanr
-wd='/root/claude-science-work/claude-042486f3'
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work'))
 M5=['lgbm','lgbm_lin','cdd','mlp','eng']; M4=['lgbm_lin','cdd','mlp','eng']
 NEU=['mlp','eng']
 def perr(p,d): return np.abs(np.asarray(p)-np.asarray(d))/np.asarray(d)*100

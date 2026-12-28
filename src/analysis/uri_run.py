@@ -1,6 +1,6 @@
 import os,sys,glob,pickle,datetime as dt,numpy as np,pandas as pd
 from scipy.stats import spearmanr
-wd='/root/claude-science-work/claude-042486f3'; sys.path.insert(0,wd+'/.cache')
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work')); sys.path.insert(0,wd+'/.cache')
 import amend4_lib as A
 M5=A.M5; MOD=['lgbm','lgbm_lin','cdd','mlp','eng','op']
 est=pd.read_pickle(wd+'/.cache/ercot_est.pkl'); shed=pd.read_pickle(wd+'/.cache/ercot_shed.pkl')
@@ -108,14 +108,14 @@ for tg in ('5','4'):
 print(o['5']['p1_each'])
 for k,v in o['n_rec'].items(): add('U_uri_units',tag+': record hours in operator-year',k,v)
 for k,v in o['5']['p1_each'].items(): add('U_uri_units',tag+': within rho (5 models)',k,float(v))
-pd.DataFrame(ROWS).to_csv('/home/claude/rhm/results/paper1_numbers_amend5.csv',index=False)
+pd.DataFrame(ROWS).to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'results', 'paper1_numbers_amend5.csv'),index=False)
 # --- check added on review: level gap after rotating outages ended ---
 locd=real['te'].copy(); locd.index=locd.index-pd.Timedelta(hours=6)
 hs=shed.resample('1h',closed='right',label='right').mean()
 G=pd.DataFrame({'eia':pd.Series(old,index=locd.index),'est':est,'shed':hs}).loc['2021-02-18 12:00':'2021-02-20 00:00']
 G=G[G.shed.fillna(0)==0].dropna(subset=['eia','est'])
 gap=float(np.median((G.est/G.eia-1)*100))
-U=pd.read_csv('/home/claude/rhm/results/paper1_numbers_amend5.csv')
+U=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'results', 'paper1_numbers_amend5.csv'))
 U=U[~U.item.str.contains('after rotating outages ended')]
 U=pd.concat([U,pd.DataFrame([dict(section='U_uri',item=tag+': median % by which estimate exceeds EIA-930 demand after rotating outages ended (18 Feb 12:00 to 20 Feb 00:00, shed = 0)',model='all',value=gap,n_units=len(G),note='exploratory')])],ignore_index=True)
-U.to_csv('/home/claude/rhm/results/paper1_numbers_amend5.csv',index=False); print('post-shed gap',round(gap,1),len(G))
+U.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'results', 'paper1_numbers_amend5.csv'),index=False); print('post-shed gap',round(gap,1),len(G))

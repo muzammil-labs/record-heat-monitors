@@ -1,6 +1,6 @@
 import glob, pickle, os, numpy as np, pandas as pd
 
-wd = '/root/claude-science-work/claude-042486f3'
+wd = os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work'))
 M = ['mlp', 'eng']
 
 

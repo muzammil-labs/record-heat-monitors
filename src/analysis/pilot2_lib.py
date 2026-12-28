@@ -3,7 +3,7 @@ import os, numpy as np, pandas as pd, lightgbm as lgb, torch, torch.nn as nn, wa
 warnings.filterwarnings('ignore')
 from pandas.tseries.holiday import USFederalHolidayCalendar
 from scipy.stats import norm
-wd=os.environ.get('CS_WORKDIR','/root/claude-science-work/claude-042486f3')
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work'))
 hol=set(USFederalHolidayCalendar().holidays('2017-01-01','2025-12-31').date)
 FEATS=['temp','rh','hour','dow','month','hol','t1','t2','t3','dmax','dem48','dem168','trend']
 OPYEARS=[('AZPS',2023),('BPAT',2021),('CISO',2022),('DUK',2022),('ERCO',2022),('ERCO',2023),('NEVP',2021),('NEVP',2024),('PACW',2021),('PGE',2021),('PNM',2021),('SCL',2021),('SRP',2023)]

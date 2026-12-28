@@ -2,7 +2,7 @@
 removed (B1) or clipped to its training maximum at test time (B2). Usage: python diag_b_run.py SHARD NSHARDS"""
 import os, sys, pickle, time, numpy as np, pandas as pd
 
-wd = '/root/claude-science-work/claude-042486f3'
+wd = os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work'))
 sys.path.insert(0, wd + '/.cache')
 import pilot2_lib as L
 

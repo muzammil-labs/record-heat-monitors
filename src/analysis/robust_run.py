@@ -1,6 +1,6 @@
 
 import os, sys, pickle, time, numpy as np
-wd=os.environ.get('CS_WORKDIR','/root/claude-science-work/claude-042486f3'); sys.path.insert(0,wd+'/.cache')
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work')); sys.path.insert(0,wd+'/.cache')
 import pilot2_lib as L
 def run_full(panel,ba,Y,steps=3000,seeds=(0,1,2,3,4)):
     out=wd+f'/.cache/robust3000/{ba}_{Y}.pkl'

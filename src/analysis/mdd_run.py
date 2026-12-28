@@ -1,5 +1,5 @@
 import os,sys,glob,pickle,numpy as np,pandas as pd
-wd='/root/claude-science-work/claude-042486f3'; sys.path.insert(0,wd+'/.cache')
+wd=os.environ.get('RHM_WORKDIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work')); sys.path.insert(0,wd+'/.cache')
 import amend4_lib as A
 M5=A.M5; M4=A.M4
 PS2=pickle.load(open(wd+'/.cache/pilot2_PS.pkl','rb')); PS2=PS2[PS2.k>=2].reset_index(drop=True)
