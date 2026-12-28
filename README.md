@@ -5,6 +5,10 @@ Do tests that hold out the hottest part of the training data predict how a deman
 **Paper:** [`paper/latex/paper.pdf`](paper/latex/paper.pdf) (source `paper/draft.md`; preprint, not peer reviewed). DOI (all versions): [10.5281/zenodo.25188115](https://doi.org/10.5281/zenodo.25188115). The text here is version 3.11, which corrects the statement on AI use and one sentence of the discussion; no result changed. Cite via `CITATION.cff`.
 **Author:** Mohammed Muzammil, Lords Institute of Engineering and Technology, Hyderabad (mohdmuzammil.dev@gmail.com)
 
+![Forecast error of five models on artificial pseudo-records (left) and on real record heat (right)](results/paper1_figure1.png)
+
+*Left: error when the hottest training days are held out. Right: error at real record heat, by how far past the training maximum it went.*
+
 ## Main findings (3-year training window)
 
 | | Real record hours (175 h, 14 heat waves) | 2021 heat dome (85 h, up to 8.9 °C past the record) |
@@ -61,3 +65,9 @@ I chose the question, set the goals and priorities, approved the design and each
 ## Licence
 
 Code: MIT (`LICENSE`). Text, figures and result tables: CC BY 4.0 (`LICENSE-CC-BY-4.0.md`).
+
+## How to cite
+
+Muzammil, M. (2026). *Do artificial extrapolation tests predict performance at record heat and cold? A pre-registered check on 12 US grid operators.* Preprint, Zenodo. https://doi.org/10.5281/zenodo.25188115
+
+GitHub's "Cite this repository" button gives the same entry in APA and BibTeX.
